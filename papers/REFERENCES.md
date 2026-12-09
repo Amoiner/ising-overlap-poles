@@ -1,5 +1,7 @@
 # Literature and External Input
 
+The references link to the original publications or preprints. Selected numerical benchmarks carry their source attribution in the verification files. The [repository license](../LICENSE) applies to original project material.
+
 The [manuscript](../manuscript.md) gives the analytic proof of Theorem A. The Lean 4 entry points take the finite-cylinder correlation identity in one of the two forms below.
 
 ## 1. Finite-cylinder correlation identity

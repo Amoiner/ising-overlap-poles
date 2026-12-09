@@ -1,6 +1,8 @@
 # Exact All-Order Cyclotomic Poles and Residues of the Single-Interlayer 3D Ising Slice and 2D Squared Correlation Sum
 
-**Research manuscript · 9 December 2026**
+**Research manuscript · Not peer reviewed · Version 0.1.0 · 9 December 2026**
+
+Public repository and versioned citation. [Amoiner/ising-overlap-poles](https://github.com/Amoiner/ising-overlap-poles) · [Version 0.1.0](https://github.com/Amoiner/ising-overlap-poles/tree/v0.1.0)
 
 AI tools assisted with the initial derivations, Lean formalization, and computational checks. A full line-by-line human review is planned. The accompanying code states the external finite-cylinder input explicitly (Remark 0.4 and §5.3).
 

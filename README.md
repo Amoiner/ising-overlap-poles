@@ -1,5 +1,7 @@
 # Cyclotomic Poles of the Ising Overlap Susceptibility
 
+**Research manuscript · Not peer reviewed**
+
 This repository accompanies *Exact All-Order Cyclotomic Poles and Residues of the Single-Interlayer 3D Ising Slice and 2D Squared Correlation Sum*. The manuscript studies the first interlayer coefficient of the high-temperature reduced pressure for the zero-field, anisotropic Ising model on the simple cubic lattice. The same coefficient gives the overlap susceptibility of two independent square-lattice Ising layers.
 
 [Read the paper (PDF)](manuscript.pdf) · [Markdown source](manuscript.md)
@@ -56,4 +58,12 @@ Use the [Java reproduction guide](scripts/theoremA-verify/README.md) for the two
 
 This is an AI-assisted research manuscript. AI tools contributed substantially to the initial derivations, formalization, and computational checks. A full line-by-line human review is planned.
 
-To cite the manuscript, use its title and the permanent GitHub link at the commit you consulted. The [MIT License](LICENSE) covers the original material in this repository. The cited works retain their respective copyrights.
+### How to cite
+
+> Amoiner (2026). *Exact All-Order Cyclotomic Poles and Residues of the Single-Interlayer 3D Ising Slice and 2D Squared Correlation Sum*. Research manuscript, not peer reviewed, version 0.1.0. [Versioned PDF](https://github.com/Amoiner/ising-overlap-poles/blob/v0.1.0/manuscript.pdf)
+
+The citation uses the maintainer's GitHub handle. For computations and formalization, cite the matching repository tag or exact commit. Cite the original publications when relying on their formulas or benchmarks. [Citation metadata](CITATION.cff) · [Reference guide](papers/REFERENCES.md)
+
+### License and third-party material
+
+The [MIT License](LICENSE) applies to the project's original material. Preserve its copyright and license notices when redistributing that material. The cited publications and source benchmarks retain their original attribution and applicable rights. The repository links to the papers and records selected numerical values used in the comparisons.

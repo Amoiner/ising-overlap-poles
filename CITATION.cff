@@ -1,0 +1,21 @@
+cff-version: "1.2.0"
+message: "To cite the manuscript, use the preferred citation below. For code, data, or Lean proofs, also include the exact repository version."
+title: "Cyclotomic Poles of the Ising Overlap Susceptibility"
+authors:
+  - name: "Amoiner"
+    website: "https://github.com/Amoiner"
+type: software
+version: "0.1.0"
+date-released: "2026-12-09"
+repository-code: "https://github.com/Amoiner/ising-overlap-poles"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Exact All-Order Cyclotomic Poles and Residues of the Single-Interlayer 3D Ising Slice and 2D Squared Correlation Sum"
+  authors:
+    - name: "Amoiner"
+      website: "https://github.com/Amoiner"
+  year: 2026
+  version: "0.1.0"
+  notes: "Research manuscript, not peer reviewed."
+  url: "https://github.com/Amoiner/ising-overlap-poles/blob/v0.1.0/manuscript.pdf"
