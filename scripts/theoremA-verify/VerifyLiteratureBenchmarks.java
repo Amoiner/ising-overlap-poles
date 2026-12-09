@@ -1037,7 +1037,7 @@ public final class VerifyLiteratureBenchmarks {
         // ---------------- Check D: Isotropic v_c, gamma_P = 3/2, Delfino-Grinza (2004) amplitude ----------------
         double vcExact = 3.0 - 2.0 * Math.sqrt(2.0);
         double dgRP = 0.32104;
-        double dgAmpExact = dgRP * Math.pow(2.0, -2.25) * Math.pow(12.0 - 8.0 * Math.sqrt(2.0), 1.5);
+        double dgAmpTarget = dgRP * Math.pow(2.0, -2.25) * Math.pow(12.0 - 8.0 * Math.sqrt(2.0), 1.5);
 
         double[] chiIsoD = new double[L];
         for (int n = 0; n < L; n++) chiIsoD[n] = chiIso[n].doubleValue();
@@ -1086,13 +1086,13 @@ public final class VerifyLiteratureBenchmarks {
 
         int[][] ampOrders = { {6, 6}, {6, 7}, {7, 6}, {7, 7}, {7, 8}, {8, 7}, {8, 8}, {8, 9}, {9, 8} };
         List<String> ampJsonEntries = new ArrayList<>();
-        System.out.printf(Locale.ROOT, "[Check D2] Delfino-Grinza (2004) amplitude (converted target=%.8f):%n", dgAmpExact);
+        System.out.printf(Locale.ROOT, "[Check D2] Delfino-Grinza (2004) amplitude (converted target=%.8f):%n", dgAmpTarget);
         for (int[] ord : ampOrders) {
             PadeApprox pa = buildPade(ampSeries, ord[0], ord[1]);
             if (pa != null) {
                 double est = pa.eval(1.0);
                 double minDist = minPoleDistanceToOne(pa);
-                double relErr = (est - dgAmpExact) / dgAmpExact;
+                double relErr = (est - dgAmpTarget) / dgAmpTarget;
                 System.out.printf(Locale.ROOT, "          [%d/%d] A_est=%.8f (rel=%+.3e, minPoleDist=%.3e)%n",
                         ord[0], ord[1], est, relErr, minDist);
                 ampJsonEntries.add(String.format(Locale.ROOT,
@@ -1110,7 +1110,7 @@ public final class VerifyLiteratureBenchmarks {
         }
         double rich17 = 17.0 * darboux[17] - 16.0 * darboux[16];
         System.out.printf(Locale.ROOT, "          Darboux A_17=%.8f | linear 1/n extrap (n=16,17)=%.8f (rel=%+.3e)%n",
-                darboux[17], rich17, (rich17 - dgAmpExact) / dgAmpExact);
+                darboux[17], rich17, (rich17 - dgAmpTarget) / dgAmpTarget);
 
         // ---------------- Check E: Wiseman-Domany (1995) anisotropic critical point K_2 = K_1 / 10 ----------------
         double K1 = 1.2;
@@ -1222,7 +1222,7 @@ public final class VerifyLiteratureBenchmarks {
         json.append(String.format(Locale.ROOT, "    \"v_c_exact\": %.15f,\n", vcExact));
         json.append("    \"gamma_P_exact\": 1.5,\n");
         json.append(String.format(Locale.ROOT, "    \"delfino_grinza_2004_R_P\": %.5f,\n", dgRP));
-        json.append(String.format(Locale.ROOT, "    \"delfino_grinza_2004_converted_amplitude\": %.12f,\n", dgAmpExact));
+        json.append(String.format(Locale.ROOT, "    \"delfino_grinza_2004_converted_amplitude\": %.12f,\n", dgAmpTarget));
         json.append("    \"dlog_pade\": [\n");
         json.append(String.join(",\n", dlogJsonEntries)).append("\n");
         json.append("    ],\n");
@@ -1252,6 +1252,11 @@ public final class VerifyLiteratureBenchmarks {
         json.append("    \"r_max_comparison\": 160,\n");
         json.append(String.format(Locale.ROOT, "    \"max_rel_diff_3d_vs_2d_m0_to_8\": %.6e,\n", maxRel3d2d));
         json.append(String.format(Locale.ROOT, "    \"max_rel_diff_r160_vs_r224_m0_to_12\": %.6e,\n", maxRel160v224));
+        json.append("    \"R_m1_2d_r160_at_xc\": [");
+        for (int m = 0; m <= 12; m++) {
+            json.append(String.format(Locale.ROOT, "%.16g%s", rm2d160[m], m < 12 ? ", " : ""));
+        }
+        json.append("],\n");
         json.append("    \"R_m1_2d_r224_at_xc\": [");
         for (int m = 0; m <= 12; m++) {
             json.append(String.format(Locale.ROOT, "%.16g%s", rm2d224[m], m < 12 ? ", " : ""));

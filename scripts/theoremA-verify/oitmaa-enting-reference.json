@@ -1,0 +1,34 @@
+{
+  "reference": {
+    "authors": ["J. Oitmaa", "I. G. Enting"],
+    "title": "Critical behaviour of a two-layer Ising system",
+    "journal": "Journal of Physics A: Mathematical and General",
+    "year": 1975,
+    "volume": 8,
+    "issue": 7,
+    "pages": "1097–1114",
+    "doi": "10.1088/0305-4470/8/7/013",
+    "source_location": "Section 4, Eqs. (33)–(34), p. 1106, and the zero-field free-energy coefficient table in the Appendix, p. 1112.",
+    "appendix_scan_url": "https://electronicsandbooks.com/edt/manual/Magazine/J/Journal%20of%20Physics%20A%20Mathematical%20and%20Theoretical/1975%20Volume%208/0305-4470_8_7_013.pdf#page=17",
+    "last_row_lineage": "Section 4, pp. 1106–1107, says the entries with l+m=12 and n=2 are included in the table after an indirect calculation using Fisher–Burford correlation series (doi:10.1103/PhysRev.156.583)."
+  },
+  "normalization": {
+    "variables": "In Eq. (34), v1 and v2 are tanh(beta J1) and tanh(beta J2) for the two layers, and w=v12=tanh(beta J12). Set v1=v2=t and put v=t^2=x=y in the present notation.",
+    "per_spin_mapping": "The series part of Eq. (33) has coefficient sum_{l,m} a_{l,m,2} t^(l+m) at w^2. The interlayer cosh term contributes 1/4 at w^2. The full open-bilayer pressure per spin has coefficient chi_ov(v,v)/4 at w^2, so chi_ov(v,v)=1+4 sum_{l,m} a_{l,m,2} t^(l+m).",
+    "table_order": "Each row lists the entries with l>=m in ascending m for fixed l+m=2d. Double the off-diagonal entries under layer exchange. The term with l=m is counted once."
+  },
+  "appendix_rows": [
+    {"d": 1, "a_l_m_2": [1], "symmetric_sum": 1},
+    {"d": 2, "a_l_m_2": [2, 5], "symmetric_sum": 9},
+    {"d": 3, "a_l_m_2": [4, 14, 23], "symmetric_sum": 59},
+    {"d": 4, "a_l_m_2": [12, 36, 86, 121], "symmetric_sum": 389},
+    {"d": 5, "a_l_m_2": [42, 110, 258, 508, 653], "symmetric_sum": 2489},
+    {"d": 6, "a_l_m_2": [164, 394, 818, 1714, 2956, 3607], "symmetric_sum": 15699}
+  ],
+  "chi_ov_v0_to_v6": [1, 4, 36, 236, 1556, 9956, 62796],
+  "verification": {
+    "transcription": "The rows were reconstructed from the OCR text of the original journal scan, which does not preserve the table layout. The facsimile was not inspected visually.",
+    "independent_diagonal_check": "Exact integer Taylor expansion of the archived R_{0,1} through R_{3,1}, using B(x,y)=B(y,x), reproduces every coefficient listed in chi_ov_v0_to_v6.",
+    "comparison": "The same coefficients are tested by Check C of VerifyLiteratureBenchmarks.java and appear in literature_benchmarks_results.json."
+  }
+}
