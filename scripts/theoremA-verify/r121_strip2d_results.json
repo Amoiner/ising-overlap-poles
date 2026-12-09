@@ -1,0 +1,12 @@
+{
+  "method": "2D open-strip transfer matrix (W=13 minus W=12) via linked-cluster vertical span identity",
+  "real_x025_max_rel_diff_vs_3d_m0_to_8": 2.2941e-13,
+  "real_x025_2d_m0_to_12": [0.33333333333333330, 12.037037037037045, 139.51687242798390, 1482.9631714677657, 15118.589703582795, 150302.32783591977, 1469682.4426336815, 14201357.514329007, 136014778.07348230, 1293730828.1759243, 12237877178.976118, 115240848854.94914, 1081117266954.4738],
+  "exact_mod_p_annihilator": [
+    {"prime": 1000000321, "roots_tested": [
+      {"zeta_exp": 1, "zeta_mod_p": 862188383, "Q_degree": 72, "shifts_verified": 10, "R0_to_R11_annihilated_exact": true, "R121_norm_limit_mod_p": 757568181, "expected_norm_limit_mod_p": 757568181, "residue_mod_p": 535546783, "elapsed_sec": 91.401},
+      {"zeta_exp": 2, "zeta_mod_p": 158844040, "Q_degree": 72, "shifts_verified": 10, "R0_to_R11_annihilated_exact": true, "R121_norm_limit_mod_p": 602944261, "expected_norm_limit_mod_p": 602944261, "residue_mod_p": 686284727, "elapsed_sec": 87.410}
+    ]}
+  ],
+  "total_elapsed_sec": 181.760
+}

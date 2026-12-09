@@ -1,0 +1,22 @@
+import IsingDfinite.PartIIILocality
+
+open IsingDfinite
+
+#print axioms corr2D_torusLayerWeight_saw_bound
+#print axioms tendsto_torusLayer_sum_corr2D_sq
+#print axioms abs_ursellSum_le_card_trees
+#print axioms kotecky_preiss_summable
+#print axioms complex_exp_clusterLog_eq_polymerPartition
+#print axioms Z3DCycC_real_eq_Z3DRedPoly
+#print axioms cubic_kotecky_preiss_bound
+#print axioms norm_phiCycSq_sub_phiOpenSq_le
+#print axioms norm_phiCycSq_sub_phiInfSq_le
+#print axioms differentiableOn_B_3D
+#print axioms tendstoUniformlyOn_B_cyc
+#print axioms B_cyc_real_eq_half_sum_corr2D_sq
+#print axioms B_3D_eq_physBSeries_of_2d_spectral_limit
+#print axioms cubic_3d_ising_theoremsABC
+#print axioms cubic_3d_ising_all_axes_not_DFinite
+#print axioms single_bond_heat_bath_influence
+#print axioms disagreement_le_pow_depth
+#print axioms torus_spectral_limit_of_cylinder

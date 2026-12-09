@@ -1,0 +1,165 @@
+{
+  "method": "independent modular edge-prefix perturbation with explicit formal logarithm",
+  "scope": "finite-field point cross-check; not a Q(x) identity proof or non-D-finiteness proof",
+  "R41": [
+    {
+      "prime": 65521,
+      "x": 2,
+      "actual_mod_prime": 32393,
+      "reported_rational_formula_mod_prime": 32393,
+      "matches": true,
+      "elapsed_seconds": 0.0065390999989176635,
+      "strips": [
+        {
+          "cross_section": [
+            4,
+            2
+          ],
+          "even_states": 128,
+          "transverse_edges": 10,
+          "truncation_unsquared_couplings": [
+            8,
+            2
+          ],
+          "elapsed_seconds": 0.0021154999994905666,
+          "coefficient": 51514,
+          "parity_checks_passed": 17
+        },
+        {
+          "cross_section": [
+            5,
+            2
+          ],
+          "even_states": 512,
+          "transverse_edges": 13,
+          "truncation_unsquared_couplings": [
+            8,
+            2
+          ],
+          "elapsed_seconds": 0.004148699999859673,
+          "coefficient": 18386,
+          "parity_checks_passed": 17
+        }
+      ]
+    },
+    {
+      "prime": 65521,
+      "x": 7,
+      "actual_mod_prime": 14224,
+      "reported_rational_formula_mod_prime": 14224,
+      "matches": true,
+      "elapsed_seconds": 0.006537100000059581,
+      "strips": [
+        {
+          "cross_section": [
+            4,
+            2
+          ],
+          "even_states": 128,
+          "transverse_edges": 10,
+          "truncation_unsquared_couplings": [
+            8,
+            2
+          ],
+          "elapsed_seconds": 0.00193319999925734,
+          "coefficient": 7635,
+          "parity_checks_passed": 17
+        },
+        {
+          "cross_section": [
+            5,
+            2
+          ],
+          "even_states": 512,
+          "transverse_edges": 13,
+          "truncation_unsquared_couplings": [
+            8,
+            2
+          ],
+          "elapsed_seconds": 0.00429699999949662,
+          "coefficient": 21859,
+          "parity_checks_passed": 17
+        }
+      ]
+    },
+    {
+      "prime": 65521,
+      "x": 13,
+      "actual_mod_prime": 937,
+      "reported_rational_formula_mod_prime": 937,
+      "matches": true,
+      "elapsed_seconds": 0.006127699998614844,
+      "strips": [
+        {
+          "cross_section": [
+            4,
+            2
+          ],
+          "even_states": 128,
+          "transverse_edges": 10,
+          "truncation_unsquared_couplings": [
+            8,
+            2
+          ],
+          "elapsed_seconds": 0.0020075000011274824,
+          "coefficient": 19284,
+          "parity_checks_passed": 17
+        },
+        {
+          "cross_section": [
+            5,
+            2
+          ],
+          "even_states": 512,
+          "transverse_edges": 13,
+          "truncation_unsquared_couplings": [
+            8,
+            2
+          ],
+          "elapsed_seconds": 0.003845299999738927,
+          "coefficient": 20221,
+          "parity_checks_passed": 17
+        }
+      ]
+    }
+  ],
+  "R61_benchmark": {
+    "prime": 65521,
+    "x": 2,
+    "value_mod_prime": 1367,
+    "status": "single finite-field evaluation; no independent value comparison",
+    "strips": [
+      {
+        "cross_section": [
+          6,
+          2
+        ],
+        "even_states": 2048,
+        "transverse_edges": 16,
+        "truncation_unsquared_couplings": [
+          12,
+          2
+        ],
+        "elapsed_seconds": 0.01946730000054231,
+        "coefficient": 27375,
+        "parity_checks_passed": 25
+      },
+      {
+        "cross_section": [
+          7,
+          2
+        ],
+        "even_states": 8192,
+        "transverse_edges": 19,
+        "truncation_unsquared_couplings": [
+          12,
+          2
+        ],
+        "elapsed_seconds": 0.061920899999677204,
+        "coefficient": 28742,
+        "parity_checks_passed": 25
+      }
+    ]
+  },
+  "total_elapsed_seconds": 0.10794300000088697
+}

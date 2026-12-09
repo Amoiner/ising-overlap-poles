@@ -1,0 +1,24 @@
+{
+  "R31": {
+    "numerator_ascending": [
+      "1",
+      "124",
+      "1753",
+      "8544",
+      "20406",
+      "26952",
+      "20406",
+      "8544",
+      "1753",
+      "124",
+      "1"
+    ],
+    "denominator_factors": {
+      "1-x": 7,
+      "1+x": 3,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    }
+  },
+  "scope": "Exact finite-order symbolic computation; not an all-order theorem."
+}

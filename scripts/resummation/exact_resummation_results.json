@@ -1,0 +1,65 @@
+{
+  "R10": {
+    "numerator_ascending": [
+      "0",
+      "1"
+    ],
+    "denominator_factors": {
+      "1-x": 1,
+      "1+x": 0,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    },
+    "matches_hansel_formula": true
+  },
+  "R20": {
+    "numerator_ascending": [
+      "0",
+      "1",
+      "-1/2",
+      "1/2"
+    ],
+    "denominator_factors": {
+      "1-x": 3,
+      "1+x": 0,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    },
+    "matches_hansel_formula": true
+  },
+  "R11": {
+    "numerator_ascending": [
+      "1",
+      "13",
+      "13",
+      "1"
+    ],
+    "denominator_factors": {
+      "1-x": 3,
+      "1+x": 0,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    },
+    "matches_hansel_formula": true
+  },
+  "R21": {
+    "numerator_ascending": [
+      "1",
+      "54",
+      "293",
+      "472",
+      "293",
+      "54",
+      "1"
+    ],
+    "denominator_factors": {
+      "1-x": 5,
+      "1+x": 1,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    },
+    "matches_hansel_formula": true,
+    "residue_at_minus_one": "1/4"
+  },
+  "scope": "Exact low-transverse-order reproduction; no claim of non-D-finiteness."
+}

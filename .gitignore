@@ -1,0 +1,23 @@
+# Lean / Lake build outputs
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Third-party reference PDFs kept locally (excluded for copyright / repo size; see papers/REFERENCES.md)
+papers/*.pdf
+
+# Java build outputs
+*.class
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*~

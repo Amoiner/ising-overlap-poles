@@ -1,0 +1,44 @@
+# Literature and External Input
+
+The [manuscript](../manuscript.md) gives the analytic proof of Theorem A. The Lean 4 entry points take the finite-cylinder correlation identity in one of the two forms below.
+
+## 1. Finite-cylinder correlation identity
+
+| Reference | Role |
+|---|---|
+| N. Iorgov and O. Lisovyy (2011), *Ising correlations and elliptic determinants*, *J. Stat. Phys.* **143**(1), 33–59. [DOI](https://doi.org/10.1007/s10955-011-0154-6) · [arXiv:1012.2856v2](https://arxiv.org/abs/1012.2856v2) | The transfer spectrum and translation formulas in §2 and the vacuum specialization of Theorem 6.1 give the ferromagnetic identity used as `hFerro`. Remark 6.2 describes the zero-mode parity change. |
+| A. I. Bugrij and O. Lisovyy (2004), *Correlation Function of the Two-Dimensional Ising Model on a Finite Lattice: II*, *Theor. Math. Phys.* **140**(1), 987–1000. [DOI](https://doi.org/10.1023/B:TAMP.0000033035.90327.1f) · [arXiv:0708.3643](https://arxiv.org/abs/0708.3643) | Equation (37) gives the ferromagnetic formula. Equations (38)–(39) give the paramagnetic formula used as `hPara`. The [Lean continuation theorem](../lean/IsingDfinite/CylinderAnalyticContinuation.lean) also derives the paramagnetic identity from `hFerro`. |
+
+## 2. Related work
+
+- D. Hansel, J.-M. Maillard, J. Oitmaa and M. J. Velgakis (1987) proposed the rational expression for $R_{2,1}$ in Eq. (21) of *Analytical Properties of the Anisotropic Cubic Ising Model*, *J. Stat. Phys.* **48**(1–2), 69–80. [DOI](https://doi.org/10.1007/BF01010400)
+- B. Kaufman (1949) and K. Yamada (1984) give historical context for the transfer-matrix and form-factor methods. [Kaufman](https://doi.org/10.1103/PhysRev.76.1232) · [Yamada](https://doi.org/10.1143/PTP.71.1416)
+- R. Kotecký and D. Preiss (1986) and O. Penrose (1967) provide the cluster expansion framework. The Lean development gives the abstract argument and its specialization to the simple cubic lattice. [Kotecký–Preiss](https://doi.org/10.1007/BF01211762) · [Abstract argument](../lean/IsingDfinite/ClusterExpansion.lean) · [Cubic specialization](../lean/IsingDfinite/CubicPolymers.lean)
+- **Anisotropic lattice non-D-finiteness and Ising integrability**
+  - A. J. Guttmann & I. G. Enting (1996), *Solvability of Some Statistical Mechanical Systems*, [doi:10.1103/PhysRevLett.76.344](https://doi.org/10.1103/PhysRevLett.76.344)
+  - A. Rechnitzer (2006), *Haruspicy 2: The anisotropic generating function of self-avoiding polygons is not D-finite*, [arXiv:math/0406450](https://arxiv.org/abs/math/0406450)
+  - A. Bostan, S. Boukraa, G. Christol, S. Hassani, J.-M. Maillard (2013), *Ising n-fold integrals as diagonals of rational functions and integrality of series expansions*, [arXiv:1211.6645](https://arxiv.org/abs/1211.6645)
+  - B. Nickel (1999), *On the singularity structure of the 2D Ising model susceptibility*, *J. Phys. A: Math. Gen.* **32**(21), 3889–3906, [doi:10.1088/0305-4470/32/21/303](https://doi.org/10.1088/0305-4470/32/21/303)
+  - C. A. Tracy & H. Widom (2013), *On the diagonal susceptibility of the 2D Ising model*, [arXiv:1307.5913](https://arxiv.org/abs/1307.5913)
+  - C. A. Tracy & H. Widom (2014), *On the Singularities in the Susceptibility Expansion for the Two-Dimensional Ising Model*, *J. Stat. Phys.* **156**, 1125–1135, [arXiv:1403.3966](https://arxiv.org/abs/1403.3966)
+  - A. J. Guttmann, I. Jensen, J.-M. Maillard, J. Pantone (2016), *Is the full susceptibility of the square-lattice Ising model a differentially algebraic function?*, [arXiv:1607.04168](https://arxiv.org/abs/1607.04168)
+- **Contemporaneous zero-field preprints** (see §5.2 of the [manuscript](../manuscript.md))
+  - Z. C. Tu (27 Nov 2026), *Cyclotomic Resonances and Generic Non-D-finiteness of the Three-Dimensional Ising Model*. The first-pole result uses total transverse degree $2k-1$ in the squared variables. Theorems 2.2–2.4 give multivariate and generic one-variable obstructions. [arXiv:2611.37518v1](https://arxiv.org/html/2611.37518v1)
+  - Jinzheng Li, Yuqi Li, Yidi Qi and Hao-Yu Sun (1 Dec 2026), *Differential Transcendence and Non-Holonomicity of the Three-Dimensional Ising Model*. The preprint gives nonlinear differential obstructions for anisotropic models and non-holonomicity for the isotropic per-site partition functions. [arXiv:2612.02396v1](https://arxiv.org/html/2612.02396v1) · [Lean evidence](https://github.com/DavetheSlayer/3d-ising-formalization-evidence)
+- **Nonzero-field results**
+  - R. Luo and J. Tian (Oct 2026), *Droplets obstruct Onsager-type solutions of the Ising model in a magnetic field*. The preprint proves differential transcendence at nonzero real field in dimensions $d\ge 2$ outside the algebraic-integer fugacity exceptions. [arXiv:2610.20569](https://arxiv.org/abs/2610.20569)
+  - R. Luo and J. Tian (Nov 2026), *Galois conjugation, droplet growth, and the differential transcendence of the Ising model in nonzero field*. The preprint removes the real-field exceptions on the square lattice and certain decorated lattices, and treats additional cases in higher dimensions and for coupled layers. [arXiv:2611.08033v1, §VI](https://arxiv.org/html/2611.08033v1#S6)
+
+## 3. Overlap Susceptibility, Weak-Interlayer, and Critical-Behavior Precedents
+
+These works document the weak-interlayer response, Ashkin–Teller polarization susceptibility at decoupling, and Ising bubble diagram associated with $\chi_{\mathrm{ov}} = 1 + 2B = \sum_{\mathbf{r}} C_{\mathrm{2D}}(\mathbf{r})^2$. The numerical comparisons are available with the [transfer-matrix code and data](../scripts/theoremA-verify/README.md).
+
+| Author(s) & Year | Paper / Identifier | Role & Comparison |
+|---|---|---|
+| R. Abe (1970) | *Some Remarks on Perturbation Theory and Phase Transition with an Application to Anisotropic Ising Model*, *Prog. Theor. Phys.* **44**(2), 339–347, [doi:10.1143/PTP.44.339](https://academic.oup.com/ptp/article/44/2/339/1882499) | §3–4 derive the second-order interlayer perturbation of stacked 2D Ising layers as the sum of squared 2D two-point correlations (historical precedent for Remark 0.3a). |
+| I. G. Enting (1973) | *Gap exponents for the anisotropic Ising free energy*, *Phys. Lett. A* **44**, 417–418, [doi:10.1016/0375-9601(73)90849-9](https://www.sciencedirect.com/science/article/pii/0375960173908499) | Early series-expansion analysis of anisotropic Ising free-energy derivatives and gap exponents. |
+| J. Oitmaa, I. G. Enting (1975) | *Critical behaviour of a two-layer Ising system*, *J. Phys. A: Math. Gen.* **8**(7), 1097–1114, [doi:10.1088/0305-4470/8/7/013](https://doi.org/10.1088/0305-4470/8/7/013) | Eq. (33) & Appendix allow distinct intralayer couplings in the two layers; under the identical, isotropic-layer specialization, the interlayer-quadratic series gives $\chi_{\mathrm{ov}}(v,v) = 1 + 4v + 36v^2 + 236v^3 + 1556v^4 + 9956v^5 + 62796v^6 + O(v^7)$, exactly matched by `VerifyLiteratureBenchmarks.java`. |
+| P. Di Francesco, H. Saleur, J.-B. Zuber (1987) | *Critical Ising correlation functions in the plane and on the torus*, *Nucl. Phys. B* **290**, 527–581. [Author-hosted PDF](https://www.lpthe.jussieu.fr/~zuber/MesPapiers/dfsz_NP87b.pdf#page=12) | Section 2.3 connects the decoupled Ashkin–Teller polarization operator $\sigma\tau$ to squared Ising correlations. Its scaling dimension $1/4$ and the Ising correlation-length exponent $\nu=1$ give $\gamma_P=3/2$. |
+| S. Wiseman, E. Domany (1995) | *Critical behavior of the random-bond Ashkin-Teller model: A Monte Carlo study*, *Phys. Rev. E* **51**(4), 3074–3086, [doi:10.1103/PhysRevE.51.3074](https://journals.aps.org/pre/abstract/10.1103/PhysRevE.51.3074), [cond-mat/9411046](https://arxiv.org/abs/cond-mat/9411046) | Pure anisotropic control $C_0$ at $K_2 = K_1/10$ (Table I) measures finite-size $\gamma_P/\nu = 1.501(1)$, consistent with $\gamma_P = 3/2$ via 2D Ising $\nu = 1$. Cross-checked via fixed-$x_c$ thermal-variable Dlog–Padé in `VerifyLiteratureBenchmarks.java`. |
+| G. Delfino, P. Grinza (2004) | *Universal ratios along a line of critical points: The Ashkin–Teller model*, *Nucl. Phys. B* **682**(3), 521–550, [doi:10.1016/j.nuclphysb.2004.01.007](https://doi.org/10.1016/j.nuclphysb.2004.01.007), [hep-th/0309129](https://arxiv.org/abs/hep-th/0309129) | Eq. (7.16) & Table 5 report the decoupled-point amplitude ratio $R_P = 0.32104\dots$ (converted to our variable $v=\tanh^2 K$: $\lim_{v\uparrow v_c}(v_c-v)^{3/2}\chi_{\mathrm{ov}}(v,v) \simeq 0.0383711$). Numerically consistent with biased Padé in `VerifyLiteratureBenchmarks.java`. |
+| H. Duminil-Copin, R. Panis (2025) | *New lower bounds for the (near) critical Ising and $\varphi^4$ models' two-point functions*, *Commun. Math. Phys.* **406**, 56 (preprint 2024), [arXiv:2404.05700](https://arxiv.org/abs/2404.05700) | Studies the Ising bubble diagram $\sum_{\mathbf{r}} C(\mathbf{r})^2$ in rigorous statistical mechanics. |

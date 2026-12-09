@@ -1,0 +1,10 @@
+{
+  "status": "all saved finite-field arithmetic checks passed",
+  "prime": 65521,
+  "sample_count": 365,
+  "holdout_count": 3,
+  "interpolation_method": "Lagrange; independent of generator Newton divided differences",
+  "taylor_method": "repeated exact division by x-root",
+  "nondivisibility_witness_found": false,
+  "scope": "Does not independently recompute transfer samples or prove degree/integrality input."
+}

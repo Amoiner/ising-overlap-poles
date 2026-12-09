@@ -1,0 +1,73 @@
+{
+  "R10": {
+    "published_coefficients_matched": 8,
+    "inversion_relation": true,
+    "reduced_denominator": {
+      "1-x": 1,
+      "1+x": 0,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    }
+  },
+  "R20": {
+    "published_coefficients_matched": 7,
+    "inversion_relation": true,
+    "reduced_denominator": {
+      "1-x": 3,
+      "1+x": 0,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    }
+  },
+  "R11": {
+    "published_coefficients_matched": 7,
+    "inversion_relation": true,
+    "reduced_denominator": {
+      "1-x": 3,
+      "1+x": 0,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    }
+  },
+  "R21": {
+    "published_coefficients_matched": 6,
+    "inversion_relation": true,
+    "reduced_denominator": {
+      "1-x": 5,
+      "1+x": 1,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    }
+  },
+  "R31": {
+    "published_coefficients_matched": 5,
+    "inversion_relation": true,
+    "reduced_denominator": {
+      "1-x": 7,
+      "1+x": 3,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    }
+  },
+  "R22": {
+    "published_coefficients_matched": 5,
+    "inversion_relation": true,
+    "reduced_denominator": {
+      "1-x": 7,
+      "1+x": 3,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    }
+  },
+  "R41": {
+    "published_coefficients_matched": 4,
+    "inversion_relation": true,
+    "reduced_denominator": {
+      "1-x": 9,
+      "1+x": 5,
+      "1+x+x^2": 1,
+      "1+x^2": 0,
+      "1+x+x^2+x^3+x^4": 0
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Keep the raw bytes of archived data stable across platforms.
+scripts/resummation/*.json -text
+*.sh text eol=lf

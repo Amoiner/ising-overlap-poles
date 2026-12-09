@@ -1,0 +1,24 @@
+{
+  "R22": {
+    "numerator_ascending": [
+      "5/2",
+      "510",
+      "15219/2",
+      "38068",
+      "92060",
+      "121980",
+      "92060",
+      "38068",
+      "15219/2",
+      "510",
+      "5/2"
+    ],
+    "denominator_factors": {
+      "1-x": 7,
+      "1+x": 3,
+      "1+x+x^2": 0,
+      "1+x^2": 0
+    }
+  },
+  "scope": "Exact finite-order symbolic computation; no all-order claim."
+}

@@ -1,0 +1,15 @@
+{
+  "method": "Direct 3D simple-cubic open strip transfer matrix (a x 2) in even Walsh basis",
+  "laurent_mod_primes": [
+    {"prime": 998244353, "i_mod_p": 911660635, "R0_to_R7_regular_at_i": true, "R81_double_or_higher_pole_zero": true, "R81_residue_mod_p": 260384053, "expected_minus_i_over_8_mod_p": 260384053, "normalized_limit_1_minus_x4_R81": 499122177, "expected_half_mod_p": 499122177, "R81_reg_const_coeff_mod_p": 65340155, "elapsed_sec": 8.208},
+    {"prime": 1000000009, "i_mod_p": 569522298, "R0_to_R7_regular_at_i": true, "R81_double_or_higher_pole_zero": true, "R81_residue_mod_p": 178809715, "expected_minus_i_over_8_mod_p": 178809715, "normalized_limit_1_minus_x4_R81": 500000005, "expected_half_mod_p": 500000005, "R81_reg_const_coeff_mod_p": 212127469, "elapsed_sec": 7.689},
+    {"prime": 1004535809, "i_mod_p": 483363861, "R0_to_R7_regular_at_i": true, "R81_double_or_higher_pole_zero": true, "R81_residue_mod_p": 567414398, "expected_minus_i_over_8_mod_p": 567414398, "normalized_limit_1_minus_x4_R81": 502267905, "expected_half_mod_p": 502267905, "R81_reg_const_coeff_mod_p": 555402328, "elapsed_sec": 7.821}
+  ],
+  "real_x025_benchmark": [0.33333333333333350, 12.037037037037038, 139.51687242798357, 1482.9631714677662, 15118.589703582715, 150302.32783592172, 1469682.4426337215, 14201357.514330272, 136014778.07351350],
+  "complex_cauchy_contours": [
+    {"radius": 0.050, "points": 8, "R61_residue_abs": 1.399127e-02, "R71_residue_abs": 1.999150e-01, "R81_residue_re": -2.532873456446, "R81_residue_im": 0.447807115359, "elapsed_sec": 8.328},
+    {"radius": 0.030, "points": 8, "R61_residue_abs": 2.349995e-04, "R71_residue_abs": 3.357804e-03, "R81_residue_re": -0.042543051564, "R81_residue_im": -0.115378381680, "elapsed_sec": 8.161},
+    {"radius": 0.020, "points": 8, "R61_residue_abs": 9.169305e-06, "R71_residue_abs": 1.310166e-04, "R81_residue_re": -0.001660670211, "R81_residue_im": -0.124625481091, "elapsed_sec": 8.126}
+  ],
+  "total_elapsed_sec": 49.751
+}
