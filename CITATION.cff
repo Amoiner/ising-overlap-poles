@@ -5,8 +5,8 @@ authors:
   - name: "Amoiner"
     website: "https://github.com/Amoiner"
 type: software
-version: "0.1.0"
-date-released: "2026-12-09"
+version: "0.2.0"
+date-released: "2026-12-10"
 repository-code: "https://github.com/Amoiner/ising-overlap-poles"
 license: MIT
 preferred-citation:
@@ -16,6 +16,6 @@ preferred-citation:
     - name: "Amoiner"
       website: "https://github.com/Amoiner"
   year: 2026
-  version: "0.1.0"
+  version: "0.2.0"
   notes: "Research manuscript, not peer reviewed."
-  url: "https://github.com/Amoiner/ising-overlap-poles/blob/v0.1.0/manuscript.pdf"
+  url: "https://github.com/Amoiner/ising-overlap-poles/blob/v0.2.0/manuscript.pdf"

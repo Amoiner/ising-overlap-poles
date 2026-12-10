@@ -1,6 +1,6 @@
 # Lean 4 Formalization (`IsingDfinite`)
 
-This directory contains the Lean 4.36.0 / Mathlib v4.36.0 formalization of the conditional derivation of **Main Theorem A** (over $\mathbb{C}(x)$, exact fixed-slice pole order $m_k = \lfloor k^2/2 \rfloor$ and nonzero residues) together with supplementary non-D-finiteness **Corollaries B and C** (`theoremB_*`, `theoremC_*`, `theoremsABC` in Lean: per-variable non-D-finiteness with remaining variables kept independent, for both reduced pressure and genuine logarithmic full pressure `fullPressurePrefactor c₀ + Φ_3D_FPS`) for the zero-field anisotropic 3D simple-cubic Ising model (`IsingDfinite`), explicitly parameterized by one published 2D finite-cylinder two-point correlation formula (`hFerro` or `hPara`).
+This directory formalizes **Theorem A** over $\mathbb{C}(x)$ and **Corollaries B and C** for the zero-field anisotropic simple-cubic Ising model. The end-to-end theorems use the machine-checked ferromagnetic cylinder identity to discharge the finite-cylinder premise. They give the exact first pole index and nonzero residue in the single-interlayer slice, and per-variable non-D-finiteness with the remaining variables independent in the reduced and logarithmic full pressures. [End-to-end theorem statements](IsingDfinite/CubicIsingComplete.lean)
 
 ## Toolchain & Setup
 
@@ -18,9 +18,9 @@ lake exe cache get
 # ./verify.sh        # Linux / macOS
 ```
 
-## Module Map (28 Modules Total)
+## Module Map (36 Modules Total)
 
-The default library root [`IsingDfinite.lean`](IsingDfinite.lean) imports the **25 complete mainline modules** covering Stages 1–3. Three additional **Stage 4** modules are built separately via `lake build IsingDfinite.KaufmanFermions` and are currently paused at `KaufmanFermions` §4c at the published literature boundary.
+The default library root [`IsingDfinite.lean`](IsingDfinite.lean) includes all four stages. The 25 modules in Stages 1–3 give the conditional derivation. The 11 Stage 4 modules prove the cylinder input and apply it to the three-dimensional model.
 
 ### Stage 1 — Purely Algebraic Poles & Non-D-Finiteness Core (8 modules)
 
@@ -67,13 +67,21 @@ The default library root [`IsingDfinite.lean`](IsingDfinite.lean) imports the **
 | [`CylinderWidthLimit.lean`](IsingDfinite/CylinderWidthLimit.lean) | Finite-circumference spectral sums (`cylCorr2D_ferro`, `cylCorr2D_para`), $O(N^{-2})$ periodic midpoint quadrature, and `N → ∞` convergence (`tendsto_cylCorr2D_para_to_physCorr2D`). |
 | [`CylinderAnalyticContinuation.lean`](IsingDfinite/CylinderAnalyticContinuation.lean) | Riesz-projection holomorphicity across $t_c = (1-u)/(1+u)$, Remark 6.2 continuation (`cylCorr2D_transfer_eq_para_of_ferro`), and the four top-level conditional 3D Ising entrypoints (`cubic_3d_ising_{theoremsABC,all_axes_not_DFinite}_of_{ferro,para}_cylinder`) proving Theorem A over `ℂ(x)` and per-variable non-D-finiteness with remaining variables independent from `hFerro` (or `hPara`). |
 
-### Stage 4 — Partial Formalization of the External Cylinder Input (3 modules, paused at literature boundary)
+### Stage 4 — Finite-Cylinder Formula and End-to-End Theorems (11 modules)
 
 | Module | Contents |
 |---|---|
 | [`EllipticTheta.lean`](IsingDfinite/EllipticTheta.lean) | Elliptic parametrization matching `physGamma`, Frobenius elliptic Cauchy determinant, and four-point Pfaffian identity. |
 | [`EllipticIsingMatrix.lean`](IsingDfinite/EllipticIsingMatrix.lean) | Ising kernel identities, exact `|det A| = ξ ξ_T`, invertibility of `A`, and skew-symmetric formula for `A⁻¹ B`. |
-| [`KaufmanFermions.lean`](IsingDfinite/KaufmanFermions.lean) | Kaufman transfer-matrix factorization, NS/R CAR operators, intertwiners, Bogoliubov spin conjugation, and NS/R spin-parity identities through §4c (Ramond translation retains $\zeta$ as a premise; physical vacuum eigenvalues, Perron identification, and general squared matrix elements remain unformalized). |
+| [`KaufmanFermions.lean`](IsingDfinite/KaufmanFermions.lean) | Kaufman transfer-matrix factorization, NS/R CAR operators, intertwiners, Bogoliubov spin conjugation, and NS/R spin-parity identities. The Ramond translation lemma takes the vacuum phase $\zeta$ as a premise. |
+| [`KaufmanSpectrum.lean`](IsingDfinite/KaufmanSpectrum.lean) | Fock eigenstate equations for even NS/R occupation sets, strict modulus gap, and explicit positive vacuum eigenvalues. The actual cylinder Perron vector is the NS vacuum and is invariant under spin flip and one-site translation. |
+| [`KaufmanCylinderSpectrum.lean`](IsingDfinite/KaufmanCylinderSpectrum.lean) | The actual cylinder correlation as an even Ramond spectral sum with spin matrix elements at both sites. The Ramond vacuum translation phase is an $N$-th root of unity equal to $+1$ or $-1$. |
+| [`KaufmanRamondPhase.lean`](IsingDfinite/KaufmanRamondPhase.lean) | The Ramond vacuum has phase $+1$, by the diagonal endpoint and connectedness of the ferromagnetic interval. The cylinder spectral sum has explicit momentum and distance factors multiplying squared spin matrix elements at site zero. |
+| [`KaufmanSpinMatrixElement.lean`](IsingDfinite/KaufmanSpinMatrixElement.lean) | The spin matrix elements are the nonzero vacuum amplitude times the ordered Pfaffian of the selected modes of $-A^{-1}B$. The vacuum modulus squared is the reciprocal of the sum of squared Pfaffians. The determinant normalization and the expansion into even principal minors are proved separately. |
+| [`IsingEllipticMinors.lean`](IsingDfinite/IsingEllipticMinors.lean) | Half-period Frobenius determinant on the real axis and explicit absolute determinants for the even submatrices of the physical kernel $A^{-1}B$. |
+| [`OrderedPfaffianSquare.lean`](IsingDfinite/OrderedPfaffianSquare.lean) | The ordered Pfaffian squares to the determinant of the same principal submatrix, including zero pivots. The vacuum squared amplitude is $\xi\xi_T$, and the even Ramond spectral sum has explicit one-particle factors and pairwise kernel factors. |
+| [`CylinderOrderedSum.lean`](IsingDfinite/CylinderOrderedSum.lean) | The even occupation-set sum equals `cylCorr2D_ferro` for every even width $N\ge2$ in the ferromagnetic region. The proof checks repeated modes, the $n!$ multiplicity, the coupling exponent $n^2/2$, and the signed integer displacement phase. |
+| [`CubicIsingComplete.lean`](IsingDfinite/CubicIsingComplete.lean) | The two end-to-end entrypoints obtain Theorem A over $\mathbb C(x)$ and the anisotropic non-D-finiteness results by supplying the proved cylinder equality on `boxSide k`. |
 
 ## Audit Scripts & Kernel Replay
 
@@ -83,7 +91,7 @@ The default library root [`IsingDfinite.lean`](IsingDfinite.lean) imports the **
 - [`PhaseAAudit.lean`](PhaseAAudit.lean) — `#print axioms`, holomorphic germ checks, `1/x` negative control, and finite-volume torus seam checks.
 - [`Stage2EAudit.lean`](Stage2EAudit.lean) — `#print axioms` for the 3D cluster expansion and Part III locality interface.
 - [`Stage3Audit.lean`](Stage3Audit.lean) — `#print axioms` for Stage 3 plus `boltzmann_transfer_entry_eq` comparing Lean's normalized matrix to the standard Boltzmann transfer matrix.
-- [`Stage4Audit.lean`](Stage4Audit.lean) — `#print axioms` for Stage 4 plus `exists_normalized_vacua_with_spin_parity`.
+- [`Stage4Audit.lean`](Stage4Audit.lean) — `#print axioms` for the cylinder identity and end-to-end results, with the supporting Stage 4 declarations.
 
 Optional kernel replay via `leanchecker` (replace paths as needed for your OS):
 
@@ -92,4 +100,10 @@ $env:LEAN_NUM_THREADS = '1'
 $checker = Join-Path $env:USERPROFILE '.elan\toolchains\leanprover--lean4---v4.36.0\bin\leanchecker.exe'
 lake env $checker IsingDfinite
 lake env $checker IsingDfinite.KaufmanFermions
+lake env $checker IsingDfinite.KaufmanSpectrum
+lake env $checker IsingDfinite.KaufmanCylinderSpectrum
+lake env $checker IsingDfinite.KaufmanRamondPhase
+lake env $checker IsingDfinite.KaufmanSpinMatrixElement
+lake env $checker IsingDfinite.OrderedPfaffianSquare
+lake env $checker IsingDfinite.CubicIsingComplete
 ```

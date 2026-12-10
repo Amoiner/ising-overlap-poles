@@ -1836,6 +1836,31 @@ public lemma kaufmanVSec_det {N : ℕ} [NeZero N] (hN2 : 2 ≤ N)
   rw [Matrix.det_mul, Matrix.det_mul, kaufmanV2HalfSec_det hN2 u eps heps, kaufmanV1_det]
   ring
 
+/-- For positive longitudinal coupling the sector transfer matrix is a Gram matrix. -/
+public theorem kaufmanVSec_eq_gram {N : ℕ} [NeZero N] (hN2 : 2 ≤ N)
+    {t : ℝ} (ht0 : 0 < t) (u eps : ℝ) (heps : eps = 1 ∨ eps = -1) :
+    ∃ B : Matrix (RowSpin N) (RowSpin N) ℂ, kaufmanVSec N hN2 t u eps = Bᴴ * B := by
+  let H := kaufmanV1 N (Real.sqrt t)
+  let A := kaufmanV2HalfSec N hN2 u eps
+  have hK : dualK1 (Real.sqrt t) + dualK1 (Real.sqrt t) = dualK1 t := by
+    simp only [dualK1, Real.log_sqrt ht0.le]
+    ring
+  have hH : H * H = kaufmanV1 N t := by
+    unfold H kaufmanV1
+    rw [finProd_mul_comm _ _ (fun i j => linear_one_add_comm _ _ _ _ _ _ (sigmaX_comm i j))]
+    congr 1
+    funext j
+    rw [← hK, Real.cosh_add, Real.sinh_add]
+    simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
+      Matrix.mul_one, smul_add, smul_smul, sigmaX_sq, Complex.ofReal_add, Complex.ofReal_mul,
+      add_smul]
+    abel
+  refine ⟨H * A, ?_⟩
+  change A * kaufmanV1 N t * A = (H * A)ᴴ * (H * A)
+  rw [Matrix.conjTranspose_mul, kaufmanV1_herm, kaufmanV2HalfSec_herm hN2 u eps heps, ← hH]
+  simp only [Matrix.mul_assoc]
+  rfl
+
 public lemma kaufmanVSec_comm_spinFlipU {N : ℕ} [NeZero N] (hN2 : 2 ≤ N)
     (t u eps : ℝ) (heps : eps = 1 ∨ eps = -1) :
     kaufmanVSec N hN2 t u eps * spinFlipU N = spinFlipU N * kaufmanVSec N hN2 t u eps := by

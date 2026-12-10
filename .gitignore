@@ -15,6 +15,15 @@ papers/*.pdf
 # Java build outputs
 *.class
 
+# Local LaTeX build files
+/manuscript.aux
+/manuscript.bbl
+/manuscript.blg
+/manuscript.fdb_latexmk
+/manuscript.fls
+/manuscript.log
+/manuscript.out
+
 # OS & editor files
 .DS_Store
 Thumbs.db

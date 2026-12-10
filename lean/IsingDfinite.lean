@@ -25,3 +25,4 @@ public import IsingDfinite.CylinderTransfer
 public import IsingDfinite.TorusCylinderLocality
 public import IsingDfinite.CylinderWidthLimit
 public import IsingDfinite.CylinderAnalyticContinuation
+public import IsingDfinite.CubicIsingComplete

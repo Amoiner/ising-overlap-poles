@@ -1,4 +1,4 @@
-import IsingDfinite.KaufmanFermions
+import IsingDfinite
 
 open IsingDfinite
 open scoped Matrix
@@ -14,6 +14,7 @@ open scoped Matrix
 #print axioms transferMat_map_eq_smul_kaufmanV
 #print axioms kaufmanVSec_herm
 #print axioms kaufmanVSec_det
+#print axioms kaufmanVSec_eq_gram
 #print axioms kaufmanV_mulVec_eq_sec
 #print axioms IsCAR.exists_vacuum
 #print axioms fockState_orthonormal
@@ -26,6 +27,48 @@ open scoped Matrix
 #print axioms carParity_fermiNS_eq_spinFlipU
 #print axioms carParity_fermiR_eq_neg_spinFlipU
 #print axioms cyclicShiftT_mulVec_fockState_even
+#print axioms mulVec_fockState_of_intertwining
+#print axioms norm_fockEigenvalue_lt_vacuum
+#print axioms norm_fockVacuum_eigenvalue_of_det_one
+#print axioms kaufmanVSec_vacuumExpectation_NS
+#print axioms kaufmanVSec_vacuumExpectation_R
+#print axioms transferMat_mulVec_fockState_NS_even
+#print axioms transferMat_mulVec_fockState_R_even
+#print axioms cylinderPerron_spinFlip_even
+#print axioms cylinderPerron_shift_fixed
+#print axioms cylinderPerron_is_NS_vacuum
+#print axioms cylCorr2D_transfer_eq_R_fock_sum
+#print axioms physical_R_vacuum_eigenline
+#print axioms physical_R_vacuum_properties
+#print axioms cyclicShiftT_R_vacuum_has_phase
+#print axioms cyclicShiftT_R_vacuum_fixed
+#print axioms cylCorr2D_transfer_eq_R_fock_norm_sq
+#print axioms spinDiag_zero_ramond_annihilation
+#print axioms fockCoefficient_cons
+#print axioms orderedPfaffian_cons
+#print axioms cylinder_spinMatrixElement_eq_pfaffian
+#print axioms cylinder_vacuum_spinMatrixElement_ne_zero
+#print axioms cylinder_vacuum_spinMatrixElement_norm_sq
+#print axioms abs_det_mul_abs_det_one_add_bogoliubovKernel
+#print axioms det_one_add_eq_sum_even_principal_minors
+#print axioms norm_det_ellipticSkewKernel_even
+#print axioms abs_det_bogoliubovKernel_even
+#print axioms orderedPfaffian_eliminate_pair
+#print axioms orderedPfaffian_sq_eq_det_of_nodup
+#print axioms orderedPfaffian_sq_eq_principal_det
+#print axioms norm_orderedPfaffian_neg_real_sq
+#print axioms cylinder_vacuum_spinMatrixElement_norm_sq_eq_cylXi
+#print axioms cylinder_spinMatrixElement_norm_sq_eq_principal_det
+#print axioms cylCorr2D_transfer_eq_R_principal_minors
+#print axioms det_bogoliubovKernel_principal_even
+#print axioms cylCorr2D_transfer_eq_R_subset_form_factors
+#print axioms cylCorr2D_transfer_eq_ferro
+#print axioms boxSide_cylCorr2D_transfer_eq_ferro
+#print axioms cubic_3d_ising_theoremsABC_unconditional
+#print axioms cubic_3d_ising_all_axes_not_DFinite_unconditional
+
+#check cubic_3d_ising_theoremsABC_unconditional
+#check cubic_3d_ising_all_axes_not_DFinite_unconditional
 
 private theorem carParity_mulVec_vacuum {N : ℕ} [NeZero N]
     {b : Fin N → Matrix (RowSpin N) (RowSpin N) ℂ} (hb : IsCAR b)

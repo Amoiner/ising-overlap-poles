@@ -1,0 +1,686 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=3em
+\relpenalty=500 \binoppenalty=700
+\allowdisplaybreaks
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{externaltheorem}[theorem]{External Theorem}
+
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Corr}{C_{2\mathrm{D}}}
+\newcommand{\chiov}{\chi_{\mathrm{ov}}}
+
+\title{Exact All-Order Cyclotomic Poles and Residues of the Single-Interlayer 3D Ising Slice and 2D Squared Correlation Sum}
+\author{Amoiner}
+\date{10 December 2026\\[0.4em]\small Version 0.2.0 --- Research manuscript, not peer reviewed}
+\hypersetup{
+  pdftitle={Exact All-Order Cyclotomic Poles and Residues of the Single-Interlayer 3D Ising Slice and 2D Squared Correlation Sum},
+  pdfauthor={Amoiner}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the zero-field nearest-neighbour ferromagnetic Ising model on the simple cubic lattice, put $t_i=\tanh K_i$ and $(x,y,z)=(t_1^2,t_2^2,t_3^2)$. We study the single-interlayer slice $B(x,y)=[z^1]\Phi(x,y,z)=\sum_{m\ge0}R_{m,1}(x)y^m$ of the high-temperature reduced pressure. This slice is one half of the sum of squared planar two-point correlations over nonzero displacements. Each $R_{m,1}$ lies in $\mathbb{Q}(x)$ and is regular at zero. At every primitive $k$-th root $\zeta$, $k\ge2$, the first pole occurs at $m_k=\lfloor k^2/2\rfloor$. It is simple, with residue $-A_k\zeta^{m_k+1}/(k(1-\zeta)^{2m_k})$, where $A_k=2^{2k-2}$ for odd $k$ and $2^{2k-1}$ for even $k$. The fixed-slice threshold differs from the first total transverse degree for $k\ge4$. Consequently $B(x,y)$ is not D-finite in $x$, and $B(t_1^2,t_2^2)$ is not D-finite in $t_1$. With the other variables kept independent, the reduced and full pressures are not D-finite in any of the $x_i=t_i^2$ or $t_i$. The Lean~4 development proves the ferromagnetic cylinder identity and uses it to verify the pole and residue theorem over $\mathbb{C}(x)$ and the anisotropic non-D-finiteness results. Independent transfer-matrix checks cover selected predictions at $k=4,5$ and published benchmarks for the overlap susceptibility $1+2B$.
+\end{abstract}
+
+\noindent\textbf{Mathematics Subject Classification (2020).} 82B20, 82B23, 33F10, 30E20, 68V20.\\
+\textbf{Keywords.} Ising model; simple cubic lattice; high-temperature expansion; D-finite series; cyclotomic poles; form factors; formal verification.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction and main results}
+\label{sec:intro}
+
+\subsection{The model and the single-interlayer coefficient}
+
+Let $K_1,K_2,K_3>0$ be dimensionless nearest-neighbour ferromagnetic couplings of the zero-field Ising model on $\Z^3$, where $K_i$ couples nearest neighbours along the $i$-th coordinate axis. Set
+\begin{equation}\label{eq:vars}
+t_i:=\tanh K_i\in(0,1),\qquad x_i:=t_i^2\in(0,1)\quad(i=1,2,3),
+\end{equation}
+and write $t:=t_1$, $u:=t_2$, $w:=t_3$, $x:=t^2$, $y:=u^2$, $z:=w^2$.
+
+For even $L\ge2$ and $M\ge1$ let $\mathbb{T}_L^2:=(\Z/L\Z)^2$ and let $\Lambda_{L,M}:=\mathbb{T}_L^2\times\{1,\dots,M\}$, with periodic boundary conditions inside each layer and open boundary conditions in the third direction. Let $Z_{L,M}(K_1,K_2,K_3)$ be the partition function and put
+\begin{equation}\label{eq:Znorm}
+\begin{aligned}
+Z^{\mathrm{norm}}_{L,M}(t,u,w)&:=\frac{Z_{L,M}(K_1,K_2,K_3)}{2^{ML^2}(\cosh K_1)^{ML^2}(\cosh K_2)^{ML^2}(\cosh K_3)^{(M-1)L^2}},\\
+\Phi_{L,M}&:=\frac{1}{ML^2}\log Z^{\mathrm{norm}}_{L,M}.
+\end{aligned}
+\end{equation}
+By the identity $e^{K\sigma\sigma'}=\cosh K\,(1+\tanh K\,\sigma\sigma')$, $Z^{\mathrm{norm}}_{L,M}$ is the generating function of even subgraphs of $\Lambda_{L,M}$ weighted by $t^{|E_1|}u^{|E_2|}w^{|E_3|}$. Since $L$ is even, every even subgraph has an even number of edges in each coordinate direction (the spin transformation $\sigma(i_1,i_2,i_3)\mapsto(-1)^{i_a}\sigma(i_1,i_2,i_3)$ maps $K_a\mapsto-K_a$ and fixes the other two couplings and $Z_{L,M}$), so $\Phi_{L,M}$ is a function of $(x,y,z)$ only. For small $|t|,|u|,|w|$ the limit
+\begin{equation}\label{eq:Phi}
+\Phi(x,y,z):=\lim_{L,M\to\infty}\Phi_{L,M}(x,y,z)=\sum_{m,n\ge0}R_{m,n}(x)\,y^mz^n\in\Q[[x,y,z]]
+\end{equation}
+exists (Proposition~\ref{prop:cluster}), with $L$ even. The \emph{full per-site pressure} is
+\begin{equation}\label{eq:pfull}
+p_{\mathrm{full}}(x,y,z):=\log2-\tfrac12\bigl(\log(1-x)+\log(1-y)+\log(1-z)\bigr)+\Phi(x,y,z).
+\end{equation}
+The object of this paper is the \emph{single-interlayer coefficient}
+\begin{equation}\label{eq:B}
+B(x,y):=[z^1]\Phi(x,y,z)=\sum_{m\ge0}R_{m,1}(x)\,y^m\in\Q[[x,y]].
+\end{equation}
+Let $\Corr(r,s;t,u)$ denote the infinite-volume two-point function $\langle\sigma_{(0,0)}\sigma_{(r,s)}\rangle$ of the two-dimensional Ising model on $\Z^2$ with horizontal coupling $K_1$ and vertical coupling $K_2$ in the high-temperature regime. We show in Corollary~\ref{cor:B2D} that, for small real $t,u$,
+\begin{equation}\label{eq:Bcorr}
+B(t^2,u^2)=\frac12\sum_{(r,s)\in\Z^2\setminus\{(0,0)\}}\Corr(r,s;t,u)^2 .
+\end{equation}
+
+\subsection{D-finiteness}
+
+\begin{definition}\label{def:dfinite}
+Let $\mathbf{x}=(x_1,\dots,x_r)$ and let $F\in\C[[\mathbf{x}]]$. Then $F$ is \emph{$\partial_{x_j}$-D-finite} over $\C(\mathbf{x})$ if there is a nonzero operator $L=\sum_{i=0}^{s}c_i(\mathbf{x})\partial_{x_j}^i$ with $c_i\in\C[\mathbf{x}]$ such that $LF=0$. The series $F$ is \emph{jointly D-finite} if the $\C(\mathbf{x})$-span of all partial derivatives $\partial^{\boldsymbol\alpha}F$, $\boldsymbol\alpha\in\N^r$, in $\mathrm{Frac}(\C[[\mathbf{x}]])$ is finite dimensional.
+\end{definition}
+
+A jointly D-finite series is $\partial_{x_j}$-D-finite for every $j$.
+
+\subsection{Main results}
+
+\begin{theorem}[Cyclotomic poles and residues of $R_{m,1}$]\label{thm:A}
+For every integer $m\ge0$, $R_{m,1}\in\Q(x)$ and $R_{m,1}$ is regular at $x=0$. For every integer $k\ge2$ put
+\[
+m_k:=\Big\lfloor\frac{k^2}{2}\Big\rfloor,\qquad
+A_k:=\begin{cases}2^{2k-2},&k\text{ odd},\\ 2^{2k-1},&k\text{ even},\end{cases}\qquad
+T_k(x):=\frac{A_k\,x^{m_k+k}}{(1-x)^{2m_k}(1-x^k)} ,
+\]
+and $\mathcal{O}_k:=\Q\bigl[x,x^{-1},(1-x)^{-1},\prod_{\ell=1}^{k-1}(1-x^\ell)^{-1}\bigr]$. Then
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $R_{m,1}\in\mathcal{O}_k$ for every $m<m_k$; in particular $R_{m,1}$ is regular at every primitive $k$-th root of unity $\zeta\in\C$;
+\item $R_{m_k,1}-T_k\in\mathcal{O}_k$, and hence $R_{m_k,1}$ has a simple pole at every primitive $k$-th root of unity $\zeta$, with
+\begin{equation}\label{eq:residue}
+\Res_{x=\zeta}R_{m_k,1}(x)=-\frac{A_k\,\zeta^{m_k+1}}{k\,(1-\zeta)^{2m_k}}\neq0 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\noindent For $\zeta_k=e^{2\pi i/k}$ one has $(1-\zeta_k)^{2m_k}=(2\sin\frac{\pi}{k})^{2m_k}\zeta_k^{m_k}$, and $m_k$ is even, so \eqref{eq:residue} is equivalent to $\lim_{x\to\zeta_k}(1-x^k)R_{m_k,1}(x)=A_k/(2\sin\frac\pi k)^{2m_k}$. Table~\ref{tab:A} lists the predictions for $2\le k\le5$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & $m_k$ & $A_k$ & $\lim_{x\to\zeta_k}(1-x^k)R_{m_k,1}(x)$ & $\Res_{x=\zeta_k}R_{m_k,1}$ & total degree $m_k+1$ \,(vs.\ $2k-1$)\\
+\midrule
+2 & 2 & 8 & $1/2$ & $1/4$ & 3 (3)\\
+3 & 4 & 16 & $16/81$ & $-16\zeta_3/243$ & 5 (5)\\
+4 & 8 & 128 & $1/2$ & $-i/8$ & 9 (7)\\
+5 & 12 & 256 & $\dfrac{256(161+72\sqrt5)}{15625}\approx5.27560$ & $-\dfrac{256(161+72\sqrt5)}{78125}\,\zeta_5$ & 13 (9)\\
+\bottomrule
+\end{tabular}
+\caption{Predictions of Theorem~\ref{thm:A}. The last column compares the total transverse degree $m_k+1$ of the first pole in the slice $n=1$ with the threshold $2k-1$ of Tu~\cite{Tu2026}.}
+\label{tab:A}
+\end{table}
+
+\begin{corollary}\label{cor:B}
+The series $B(x,y)$ is not $\partial_x$-D-finite over $\C(x,y)$, and $B(t_1^2,t_2^2)$ is not $\partial_{t_1}$-D-finite over $\C(t_1,t_2)$. Consequently $B$ is not jointly D-finite in $(x,y)$ nor in $(t_1,t_2)$.
+\end{corollary}
+
+\begin{corollary}\label{cor:C}
+For each $i\in\{1,2,3\}$, neither $\Phi(x_1,x_2,x_3)$ nor $p_{\mathrm{full}}(x_1,x_2,x_3)$ is $\partial_{x_i}$-D-finite over $\C(x_1,x_2,x_3)$, and neither $\Phi(t_1^2,t_2^2,t_3^2)$ nor $p_{\mathrm{full}}(t_1^2,t_2^2,t_3^2)$ is $\partial_{t_i}$-D-finite over $\C(t_1,t_2,t_3)$, the other two variables being kept independent. Consequently neither series is jointly D-finite in $(x_1,x_2,x_3)$ or in $(t_1,t_2,t_3)$.
+\end{corollary}
+
+The model-specific input to the main proof is the published two-point function of the two-dimensional Ising model on an infinite cylinder of finite circumference, stated in Section~\ref{sec:cylinder} (External Theorem~\ref{ext:IL}). Section~\ref{sec:bridge} also uses the general Koteck\'y--Preiss cluster expansion and Dobrushin's uniqueness theorems~\cite{KoteckyPreiss1986,Dobrushin1968}. The Lean development verifies the cluster expansion for this application and proves the corresponding torus--cylinder comparison by a direct heat-bath estimate (Section~\ref{sec:lean}).
+
+\paragraph{Scope and non-claims.} The results do not address the isotropic specialization $\Phi(v,v,v)$, the series $e^{\Phi}$, or differential transcendence, i.e.\ the existence of nonlinear algebraic differential equations. Theorem~\ref{thm:A} is a statement about the coefficient-wise rational functions $R_{m,1}$; it does not assert a natural boundary of $B(\cdot,y)$ at fixed $y\ne0$.
+
+\subsection{Physical interpretation}
+\label{subsec:physics}
+
+\begin{remark}[Weak interlayer response and replica overlap]\label{rem:physics}
+The bond term $-\frac12\log(1-z)$ in \eqref{eq:pfull} contributes $\frac12=\frac12\Corr(0,0)^2$ to the coefficient of $z$, so by \eqref{eq:Bcorr}
+\[
+\frac{\partial p_{\mathrm{full}}}{\partial z}\Big|_{z=0}=\frac12+B(x,y)=\frac12\sum_{\mathbf r\in\Z^2}\Corr(\mathbf r;t_1,t_2)^2 .
+\]
+For an open bilayer ($M=2$ in Proposition~\ref{prop:interlayer}, together with the corresponding interlayer bond term $-\frac14\log(1-z)$ per site), the coefficient of $z=\tanh^2K_3$ in the full per-site pressure is $\frac14(1+2B)$, whereas for the bulk three-dimensional stack it is $\frac12(1+2B)$. For two independent zero-field replicas $\sigma,\tau$ of the two-dimensional model, the overlap variable $Q_{\mathbf r}=\sigma_{\mathbf r}\tau_{\mathbf r}$ has $\mathrm{Cov}(Q_{\mathbf0},Q_{\mathbf r})=\Corr(\mathbf r)^2$, so that
+\begin{equation}\label{eq:chiov}
+\chiov(x,y):=1+2B(x,y)=\sum_{\mathbf r\in\Z^2}\Corr(\mathbf r;t_1,t_2)^2=\int_{[0,2\pi]^2}\frac{d^2\mathbf q}{(2\pi)^2}\,\bigl|\widehat C(\mathbf q)\bigr|^2,
+\end{equation}
+where $\widehat C(\mathbf q):=\sum_{\mathbf r}\Corr(\mathbf r)e^{-i\mathbf q\cdot\mathbf r}$ and the last equality is Parseval's identity at real couplings in the high-temperature phase. The same quantity is the polarization susceptibility at the decoupled point of the two-dimensional Ashkin--Teller model and the Ising ``bubble'' sum. This identification is classical: the second-order weak-interlayer perturbation of stacked Ising layers is in Abe~\cite{Abe1970}, the two-layer series appear in Oitmaa--Enting~\cite{OitmaaEnting1975}, the polarization operator and its scaling dimension in Di~Francesco--Saleur--Zuber~\cite{DiFrancescoSaleurZuber1987}, Monte Carlo and universal amplitude ratios in Wiseman--Domany~\cite{WisemanDomany1995} and Delfino--Grinza~\cite{DelfinoGrinza2004}, and the bubble diagram in Duminil-Copin--Panis~\cite{DuminilCopinPanis2025}. We use it here only for interpretation and for the numerical comparisons of Section~\ref{sec:checks}.
+\end{remark}
+
+\begin{remark}[Accumulation of poles]\label{rem:accum}
+By Theorem~\ref{thm:A}, each primitive $k$-th root of unity first occurs as a pole at order $m_k$ and the pole of $R_{m_k,1}$ is simple. At orders $m>m_k$ earlier roots can acquire poles of higher order; for example, the exact rational function $R_{3,1}$ has a triple pole at $x=-1$ with Laurent principal part
+\[
+R_{3,1}(x)=\frac{1}{4(1+x)^3}-\frac{3}{8(1+x)^2}+\frac{1}{4(1+x)}+O(1)\qquad(x\to-1).
+\]
+The decoupled-chain limit gives $R_{0,1}(x)=x/(1-x)$ and accounts for the root of order one. Together the poles of $R_{0,1},\dots,R_{m,1}$ comprise the roots of unity of orders at most $\lfloor\sqrt{2m+1}\rfloor$, and these sets become dense in the unit circle as $m\to\infty$. This is a statement about the coefficient functions of an expansion in $y$, in the spirit of Nickel's analysis of singularities of the two-dimensional susceptibility series~\cite{Nickel1999,TracyWidom2014}; whether $B(\cdot,y)$ has a natural boundary at fixed nonzero $y$ is not decided here.
+\end{remark}
+
+\subsection{Relation to the literature}
+
+Hansel, Maillard, Oitmaa and Velgakis~\cite{Hansel1987} proposed, from the available series, a rational expression for $R_{2,1}$ with a simple pole at $x=-1$ of residue $1/4$; the case $k=2$ of Theorem~\ref{thm:A} recovers this. Tu~\cite{Tu2026} (arXiv, 27 Nov.\ 2026) locates first cyclotomic poles of the coefficients $R_{m,n}$ at total transverse degree $m+n=2k-1$ and derives multivariate non-D-finiteness of $\Phi$, $p_{\mathrm{full}}$, $e^{\Phi}$ and generic rays; his Table~2 contains the normalized first-pole amplitudes $1/2$ and $16/81$ for $R_{2,1}$ and $R_{4,1}$, in agreement with Table~\ref{tab:A}. Theorem~\ref{thm:A} keeps $n=1$ fixed and determines the index, order and residue of the first pole in this slice. The first-pole total degrees $m_k+1$ and $2k-1$ coincide for $k=2,3$ and differ for $k\ge4$; e.g.\ for $k=4$ the first pole in the slice occurs in $R_{8,1}$, of total degree $9$, while the first pole of total degree is $7$. For $k\ge4$, Tu's coefficientwise bound (Theorem D.1) also gives regularity on the total-degree line $m+n=2k-1$ when $n=1$. At larger $m$ in this slice it bounds the possible pole order, leaving the first occurrence and its residue undetermined. Li, Li, Qi and Sun~\cite{LiLiQiSun2026} (arXiv, 1 Dec.\ 2026) prove differential transcendence in the equal-coupling slice $t_2=t_3$, where coefficients of equal total degree are merged, and non-holonomicity (non-D-finiteness) of the isotropic partition function per site (their Theorem~4.1). Regarding our two corollaries: Corollary~\ref{cor:C} derives the coordinate-wise and joint pressure obstructions by a form-factor argument. Tu establishes those obstructions by a transfer-matrix argument. Corollary~\ref{cor:B} follows from the pole law in the fixed single-interlayer slice, which is a different specialization from total transverse degree or $t_2=t_3$. Luo and Tian use droplet arguments to prove differential transcendence of the free energy for fields outside a countable exceptional set in dimensions $d\ge2$~\cite{LuoTian2026a}, and for every real nonzero field on the square lattice~\cite{LuoTian2026b}. These results concern a complementary nonzero-field regime. For analogous accumulating-pole arguments see Rechnitzer~\cite{Rechnitzer2006} and Guttmann--Enting~\cite{GuttmannEnting1996}; see also~\cite{Viswanathan2022}. No priority claim is made over the preprints~\cite{Tu2026,LiLiQiSun2026}, and in a bounded literature search we found no other source stating the first-occurrence index $m_k=\lfloor k^2/2\rfloor$ together with the simplicity and the residue~\eqref{eq:residue} for the fixed slice $n=1$.
+
+\subsection{Structure of the paper}
+
+Section~\ref{sec:algebra} contains purely algebraic lemmas in characteristic zero. Section~\ref{sec:bridge} relates $B$ to the two-dimensional squared correlation sum via a cluster expansion. Section~\ref{sec:cylinder} states the external input and derives from it a form-factor representation of $\Corr$ in the high-temperature phase. Section~\ref{sec:analysis} performs the complex analysis of this representation and proves rationality and pole localization of each sector. Section~\ref{sec:proofs} proves Theorem~\ref{thm:A} and Corollaries~\ref{cor:B}--\ref{cor:C}. Section~\ref{sec:lean} describes an accompanying Lean~4 formalization, and Section~\ref{sec:checks} reports independent numerical and finite-field checks, none of which enters any proof.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Algebraic preliminaries}
+\label{sec:algebra}
+
+All results of this section are algebraic, hold over fields of characteristic $0$, and use no analysis.
+
+\begin{lemma}[Coefficient extraction]\label{lem:coeff}
+Let $F=\sum_{n\ge0}F_n(x,y)z^n\in\C[[x,y,z]]$ be $\partial_x$-D-finite over $\C(x,y,z)$. Then every coefficient $F_{n_0}\in\C[[x,y]]$ is $\partial_x$-D-finite over $\C(x,y)$.
+\end{lemma}
+
+\begin{proof}
+Let $L\ne0$ in $\C[x,y,z]\langle\partial_x\rangle$ with $LF=0$. Write $L=z^r\sum_{j=0}^dz^jL_j$ with $L_j\in\C[x,y]\langle\partial_x\rangle$ and $L_0\ne0$, and write $L_0=\sum_{i=0}^sa_i\partial_x^i$ with $a_s\ne0$. Let $E:=\C(x,y)\subset\mathcal K:=\mathrm{Frac}(\C[[x,y]])$; $\partial_x$ extends uniquely to a derivation of $\mathcal K$ preserving $E$ and $\C[[x,y]]$. Put $V_n:=\mathrm{span}_E\{\partial_x^iF_m:0\le m\le n,\ i\ge0\}$ and $V_{-1}:=0$. We show $\dim_EV_n\le(n+1)s$ by induction on $n$. The coefficient of $z^{r+n}$ in $LF=0$ gives
+\begin{equation}\label{eq:rec1}
+L_0F_n=-\sum_{j=1}^{\min(n,d)}L_jF_{n-j}\in V_{n-1}.
+\end{equation}
+Since $V_{n-1}$ is stable under multiplication by $\C[x,y]$ and under $\partial_x$, also $\partial_x^k(L_0F_n)\in V_{n-1}$ for all $k$. Let $W_n:=V_{n-1}+\mathrm{span}_E\{F_n,\dots,\partial_x^{s-1}F_n\}$. By Leibniz' rule $\partial_x^k(L_0F_n)=a_s\partial_x^{s+k}F_n+\sum_{q<s+k}b_{k,q}\partial_x^qF_n$ with $b_{k,q}\in\C[x,y]$; since $a_s\in E^\times$, induction on $k$ gives $\partial_x^{s+k}F_n\in W_n$. Hence $V_n=W_n$ and $\dim V_n\le\dim V_{n-1}+s$. Thus $F_{n_0},\partial_xF_{n_0},\dots,\partial_x^{(n_0+1)s}F_{n_0}$ are $E$-linearly dependent, and clearing denominators gives a nonzero operator in $\C[x,y]\langle\partial_x\rangle$ annihilating $F_{n_0}$.
+\end{proof}
+
+For $\zeta\in\C$ let $v_\zeta:\C(x)\to\Z\cup\{+\infty\}$ be the $(x-\zeta)$-adic valuation.
+
+\begin{lemma}[Valuation of derivatives]\label{lem:valder}
+Let $f\in\C(x)$ and $\zeta\in\C$. If $v_\zeta(f)\ge0$ then $v_\zeta(\partial_xf)\ge0$. If $v_\zeta(f)=-e$ with $e\ge1$, then $v_\zeta(\partial_x^if)=-(e+i)$ for all $i\ge0$.
+\end{lemma}
+
+\begin{proof}
+For $f\neq0$ write $f=(x-\zeta)^mp/q$ with $p(\zeta)q(\zeta)\ne0$. Then $\partial_xf=(x-\zeta)^{m-1}\bigl(mpq+(x-\zeta)(p'q-pq')\bigr)/q^2$. If $m\ge1$ or $m=0$, the factor $(x-\zeta)^{m-1}$ times the numerator has nonnegative valuation (for $m=0$ the term $mpq$ vanishes). If $m=-e\le-1$, the numerator equals $-e\,p(\zeta)q(\zeta)\neq0$ at $x=\zeta$ because $\operatorname{char}\C=0$, so $v_\zeta(\partial_xf)=-(e+1)$. Induct on $i$.
+\end{proof}
+
+\begin{lemma}[Finite-pole lemma]\label{lem:finitepole}
+Let $B(x,y)=\sum_{m\ge0}b_m(x)y^m\in\C[[x,y]]$, where each $b_m\in\C(x)$ is regular at $x=0$ (and is identified with its Taylor series in $\C[[x]]$). If $B$ is $\partial_x$-D-finite over $\C(x,y)$, then there is a finite set $S\subset\C$ with $v_\zeta(b_m)\ge0$ for all $m\ge0$ and all $\zeta\in\C\setminus S$.
+\end{lemma}
+
+\begin{proof}
+Let $M\ne0$ with $MB=0$. Factor out the largest power of $y$: $M=y^r\sum_{j=0}^dy^jM_j$, $M_j\in\C[x]\langle\partial_x\rangle$, $M_0=\sum_{i=0}^sa_i\partial_x^i\ne0$, $a_s\ne0$. Let $S:=\{\zeta:a_s(\zeta)=0\}$ and fix $\zeta\notin S$. The coefficient of $y^{r+m}$ in $MB=0$, pulled back along the injective differential embedding $\C[x]_{(x)}\hookrightarrow\C[[x]]$, gives in $\C(x)$
+\begin{equation}\label{eq:rec2}
+M_0b_m=-\sum_{j=1}^{\min(m,d)}M_jb_{m-j}.
+\end{equation}
+We prove $v_\zeta(b_m)\ge0$ by strong induction on $m$. By the induction hypothesis and Lemma~\ref{lem:valder}, the right-hand side of \eqref{eq:rec2} has valuation $\ge0$. Suppose $v_\zeta(b_m)=-e<0$. By Lemma~\ref{lem:valder}, $v_\zeta(a_s\partial_x^sb_m)=-(e+s)$, while $v_\zeta(a_i\partial_x^ib_m)\ge-(e+i)>-(e+s)$ for $i<s$. By the strict ultrametric inequality $v_\zeta(M_0b_m)=-(e+s)<0$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Variable squaring]\label{lem:square}
+Let $F\in\C[[x_1,\dots,x_r]]$ and $\widetilde F(t_1,\dots,t_r):=F(t_1^2,\dots,t_r^2)$. If $\widetilde F$ is $\partial_{t_1}$-D-finite over $\C(t_1,\dots,t_r)$, then $F$ is $\partial_{x_1}$-D-finite over $\C(x_1,\dots,x_r)$.
+\end{lemma}
+
+\begin{proof}
+Let $L\ne0$ in $\C[t_1,\dots,t_r]\langle\partial_{t_1}\rangle$ with $L\widetilde F=0$. Grade $\C[t]\langle\partial_{t_1}\rangle$ by $(\Z/2)^r$, giving $t_j$ degree $e_j$ and $\partial_{t_1}$ degree $e_1$. Write $L=\sum_\varepsilon L_\varepsilon$. Since $\widetilde F$ has parity $0$, each $L_\varepsilon\widetilde F$ has parity $\varepsilon$ and so $L_\varepsilon\widetilde F=0$; choose $\varepsilon$ with $L_\varepsilon\ne0$. Dividing by $\prod_{j\ge2}t_j^{\varepsilon_j}$ (a non-zero-divisor) and, if $\varepsilon_1=1$, multiplying on the left by $t_1$, we obtain a nonzero $\widetilde L=\sum_{k=0}^sc_k\partial_{t_1}^k$ with $\widetilde L\widetilde F=0$, $c_s\ne0$, where $c_k\in\C[t_1,x_2,\dots,x_r]$ has parity $k\bmod2$ in $t_1$. The chain rule $\partial_{t_1}=2t_1\partial_{x_1}$ gives, for series $G(x_1,\dots)$, $\partial_{t_1}^k G(t_1^2,\dots)=\sum_{j\le k}p_{k,j}(t_1)(\partial_{x_1}^jG)(t_1^2,\dots)$ with $p_{k,j}\in\Q[t_1]$ of parity $k\bmod2$ and $p_{k,k}=(2t_1)^k$. Each product $c_kp_{k,j}$ is even in $t_1$ and hence lies in $\C[x_1,\dots,x_r]$, and the coefficient of $\partial_{x_1}^s$ is $c_s(2t_1)^s\ne0$. Because $G(t_1^2,\dots,t_r^2)=0$ implies $G=0$, we obtain a nonzero operator in $\C[\mathbf x]\langle\partial_{x_1}\rangle$ annihilating $F$.
+\end{proof}
+
+\begin{lemma}[Logarithmic prefactor]\label{lem:log}
+For $i\in\{1,2,3\}$ the $\partial_{x_i}$-D-finite series in $\C[[x_1,x_2,x_3]]$ form a $\C$-vector space, and $H:=\log2-\frac12\sum_{j=1}^3\log(1-x_j)$ is $\partial_{x_i}$-D-finite. Hence $p_{\mathrm{full}}=H+\Phi$ is $\partial_{x_i}$-D-finite if and only if $\Phi$ is.
+\end{lemma}
+
+\begin{proof}
+As in the case $n=0$ of the proof of Lemma~\ref{lem:coeff}, $F$ is $\partial_{x_i}$-D-finite if and only if $\mathrm{span}_{\C(x_1,x_2,x_3)}\{\partial_{x_i}^kF\}$ is finite dimensional. The span for $F_1+F_2$ lies in the sum of the spans. Finally $((1-x_i)\partial_{x_i}^2-\partial_{x_i})H=0$.
+\end{proof}
+
+\begin{lemma}[Vandermonde constant term]\label{lem:vdm}
+For $n\ge1$ and $s\in\Z$, in $\Z[\omega_1^{\pm1},\dots,\omega_n^{\pm1}]$,
+\[
+[\omega_1^0\cdots\omega_n^0]\Bigl((\omega_1\cdots\omega_n)^s\prod_{1\le i<j\le n}\Bigl(-\frac{(\omega_i-\omega_j)^2}{\omega_i\omega_j}\Bigr)\Bigr)=\delta_{s,0}\,n!.
+\]
+\end{lemma}
+
+\begin{proof}
+One has $-(\omega_i-\omega_j)^2/(\omega_i\omega_j)=(\omega_j-\omega_i)(\omega_j^{-1}-\omega_i^{-1})$, so the product is $\Delta(\boldsymbol\omega)\Delta(\boldsymbol\omega^{-1})$ with $\Delta(\boldsymbol\omega)=\prod_{i<j}(\omega_j-\omega_i)=\sum_{\pi\in S_n}\sgn(\pi)\prod_j\omega_j^{\pi(j)-1}$. Hence the expression equals $\sum_{\pi,\sigma}\sgn(\pi)\sgn(\sigma)\prod_j\omega_j^{s+\pi(j)-\sigma(j)}$. A term contributes to the constant term iff $s+\pi(j)=\sigma(j)$ for all $j$; summing over $j$ gives $ns=0$, hence $s=0$ and $\pi=\sigma$, and then the constant term is $\sum_\pi\sgn(\pi)^2=n!$.
+\end{proof}
+
+For odd $n\ge1$ put $a_n:=(n^2-1)/2\in2\Z_{\ge0}$, and for odd $p,q\ge1$ put $m(p,q):=(a_p+a_q)/2=(p^2+q^2-2)/4$. For $\ell\ge1$ put $m_\ell:=\lfloor\ell^2/2\rfloor$.
+
+\begin{lemma}[Extremal pairs]\label{lem:extremal}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item For odd $p,q\ge1$ and $\ell:=(p+q)/2$ one has $m(p,q)\ge m_\ell$, with equality if and only if $(p,q)=(\ell,\ell)$ when $\ell$ is odd, and $(p,q)\in\{(\ell-1,\ell+1),(\ell+1,\ell-1)\}$ when $\ell\ge2$ is even.
+\item $m_{\ell+1}-m_\ell\ge2$ for all $\ell\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $d:=(p-q)/2$, so $p=\ell+d$, $q=\ell-d$, $d\equiv\ell+1\pmod2$, and $m(p,q)=(\ell^2+d^2-1)/2$. If $\ell$ is odd then $d$ is even, $d^2\ge0$ with equality only for $d=0$, giving $m(p,q)\ge(\ell^2-1)/2=m_\ell$. If $\ell\ge2$ is even then $d$ is odd, $d^2\ge1$ with equality iff $d=\pm1$, giving $m(p,q)\ge\ell^2/2=m_\ell$. For (2): $m_{2j+1}-m_{2j}=2j$ and $m_{2j}-m_{2j-1}=2j$.
+\end{proof}
+
+\begin{lemma}[Pole and residue isolation]\label{lem:residue}
+Let $k\ge2$, let $\zeta\in\C$ be a primitive $k$-th root of unity, let $A_k\in\Z_{>0}$ and $T_k(x)=A_kx^{m_k+k}(1-x)^{-2m_k}(1-x^k)^{-1}$. If $R\in\Q(x)$ and $R-T_k\in\mathcal O_k$, then $v_\zeta(R)=-1$ and $\Res_{x=\zeta}R=-A_k\zeta^{m_k+1}/(k(1-\zeta)^{2m_k})\ne0$.
+\end{lemma}
+
+\begin{proof}
+The factors $x$, $1-x$ and $1-x^\ell$ ($1\le\ell<k$) do not vanish at $\zeta$, so $v_\zeta(R-T_k)\ge0$. In $T_k$, the factors $x^{m_k+k}$ and $(1-x)^{2m_k}$ do not vanish at $\zeta$, while $\frac{d}{dx}(1-x^k)|_\zeta=-k\zeta^{k-1}\ne0$; thus $v_\zeta(T_k)=-1$, and by the ultrametric inequality $v_\zeta(R)=-1$ and $\Res_\zeta R=\Res_\zeta T_k=A_k\zeta^{m_k+k}(1-\zeta)^{-2m_k}(-k\zeta^{k-1})^{-1}$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Interlayer expansion and the high-temperature bridge}
+\label{sec:bridge}
+
+For $L$ even let $C_L(v,v';t,u):=\langle\sigma_v\sigma_{v'}\rangle$ denote the two-point function of the two-dimensional Ising model on $\mathbb{T}_L^2$.
+
+\begin{proposition}[Finite-volume interlayer expansion]\label{prop:interlayer}
+For even $L\ge2$, $M\ge1$ and $t,u\in[0,1)$,
+\[
+[w^2]\,\Phi_{L,M}(t^2,u^2,w^2)=\frac{M-1}{2M}\sum_{r\in\mathbb{T}_L^2\setminus\{0\}}C_L(0,r;t,u)^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Since $e^{K_3\sigma\sigma'}=\cosh K_3(1+w\sigma\sigma')$, the ratio $Z^{\mathrm{norm}}_{L,M}(t,u,w)/Z^{\mathrm{norm}}_{L,M}(t,u,0)$ is the expectation, over $M$ independent two-dimensional layers, of $\prod_{\ell=1}^{M-1}\prod_{v}(1+w\sigma_{\ell,v}\sigma_{\ell+1,v})$. At order $w^1$ each term has expectation $\langle\sigma_{\ell,v}\rangle\langle\sigma_{\ell+1,v}\rangle=0$ by spin-flip symmetry. At order $w^2$ only unordered pairs of distinct bonds between the same two layers $(\ell,\ell+1)$ at distinct sites $v\ne v'$ contribute (otherwise some layer carries a single spin), each with expectation $C_L(v,v')^2$. Hence $[w^1]$ of the ratio vanishes and
+\[
+[w^2]\log\frac{Z^{\mathrm{norm}}_{L,M}(t,u,w)}{Z^{\mathrm{norm}}_{L,M}(t,u,0)}=\frac{M-1}{2}\sum_{v\ne v'}C_L(v,v')^2=\frac{(M-1)L^2}{2}\sum_{r\ne0}C_L(0,r)^2 .
+\]
+Dividing by $ML^2$ gives the claim.
+\end{proof}
+
+\begin{remark}[Periodic stacking]\label{rem:periodic}
+For periodic stacking over $\Z/M\Z$ with even $M\ge4$, the transformation $\sigma(\ell,v)\mapsto(-1)^\ell\sigma(\ell,v)$ maps $w\mapsto-w$ and leaves intralayer couplings unchanged, so the pressure is again a function of $(x,y,z)$. All $M$ interfaces contribute equally, and the same computation gives the coefficient $\frac12\sum_{r\ne0}C_L(0,r)^2$ in place of $\frac{M-1}{2M}\sum_{r\ne0}C_L(0,r)^2$.
+\end{remark}
+
+\begin{lemma}[Self-avoiding walk bound]\label{lem:saw}
+For even $L$, $t,u\in[0,\frac18]$ and $r\in\mathbb{T}_L^2$ (identified with a representative of minimal $\ell^1$-norm in $\Z^2$), $0\le C_L(0,r;t,u)\le2\cdot2^{-\|r\|_1}$.
+\end{lemma}
+
+\begin{proof}
+The case $r=0$ is trivial. For $r\neq0$, expanding over even subgraphs gives $C_L(0,r)=\sum_{\partial\Gamma=\{0,r\}}t^{|\Gamma_1|}u^{|\Gamma_2|}\big/\sum_{\partial\Gamma=\emptyset}t^{|\Gamma_1|}u^{|\Gamma_2|}$. Each $\Gamma$ with $\partial\Gamma=\{0,r\}$ contains a self-avoiding path $\gamma$ from $0$ to $r$, and $\Gamma\setminus\gamma$ is an even subgraph. Since all weights are nonnegative, $0\le C_L(0,r)\le\sum_{\gamma:0\to r}t^{|\gamma_1|}u^{|\gamma_2|}\le\sum_{\ell\ge\|r\|_1}4^\ell8^{-\ell}=2\cdot2^{-\|r\|_1}$.
+\end{proof}
+
+Let $r_0:=\frac1{100}$ and $\mathcal D_{r_0}:=\{(t,u,w)\in\C^3:|t|,|u|,|w|\le r_0\}$.
+
+\begin{proposition}[Cluster expansion and bulk limit]\label{prop:cluster}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The limit \eqref{eq:Phi} exists uniformly on $\mathcal D_{r_0}$ and defines a function holomorphic in a neighborhood of $\mathcal D_{r_0}$, invariant under all permutations of $(t^2,u^2,w^2)$, whose Taylor coefficients at the origin lie in $\Q$; thus $\Phi\in\Q[[x,y,z]]$.
+\item For real $t,u\in(0,r_0)$, the finite-torus correlations $C_L(0,r;t,u)$ ($L\to\infty$) and the finite-cylinder correlations $C^{(N)}(r,s;t,u)$ ($N\to\infty$, see Section~\ref{sec:cylinder}) converge pointwise to the same infinite-volume correlation $\Corr(r,s;t,u)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+An even subgraph decomposes uniquely into vertex-disjoint connected nonempty even subgraphs. These components are the polymers, with activity $t^{|E_1(\gamma)|}u^{|E_2(\gamma)|}w^{|E_3(\gamma)|}$ and edge count $n=|E(\gamma)|\ge4$ on $\Z^3$ and in the finite volumes under consideration once the even side $L$ is at least $4$. Each polymer containing a fixed vertex $v_0$ has an Eulerian tour from $v_0$. The degree bound $6$ gives at most $6^n$ such polymers in either setting, with $|V(\gamma)|\le n$. On $\mathcal D_{r_0}$, with Koteck\'y--Preiss weight $a(\gamma)=|V(\gamma)|$,
+\[
+\sum_{\gamma\ni v_0}|z(\gamma)|e^{a(\gamma)+|V(\gamma)|}\le\sum_{n\ge4}(6e^2r_0)^n<1 .
+\]
+Summing this bound over the vertices of a fixed polymer gives the Koteck\'y--Preiss criterion~\cite{KoteckyPreiss1986}, since incompatibility is vertex overlap. The strict geometric bound holds on a slightly larger closed polydisk. With the Penrose tree-graph bound~\cite{Penrose1967}, the cluster expansion of $\Phi_{L,M}$ converges absolutely and uniformly, with exponential cluster tails and uniformly bounded pinned sums. Distributing the Ursell weight of each cluster equally among its vertices expresses $\Phi_{L,M}$ as a volume average of rooted cluster sums. Truncating to cluster diameter $\le R$, vertices at distance $>R$ from the open faces (with $L>2R$, so that winding around $\mathbb T_L^2$ needs diameter $>R$) agree with the infinite-lattice truncated sum up to the tail $e^{-R}$, while the boundary layer has relative size $O(R/M)$. Letting $L,M\to\infty$ yields uniform convergence to a holomorphic limit; permutation invariance of $(t^2,u^2,w^2)$ follows from the symmetry of $\Z^3$. Each cluster of total degree $d$ in $(x,y,z)$ has total multiplicity $2d$ and stabilizes on tori with $L,M>2d$ up to an $O(M^{-1})$ open-boundary correction, as a finite rational sum, so the Taylor coefficients are rational. For part (2), a change at one neighbouring spin changes the single-site conditional law in total variation by at most $\tanh K_i$ for a bond in direction $i$. The sum of the four influences is at most $2(t+u)<1$. Dobrushin's criterion~\cite{Dobrushin1968} gives uniqueness of the infinite-plane Gibbs state. For any fixed finite neighbourhood, both sequences of geometries eventually have the same local interactions as the plane. Every subsequential local limit therefore satisfies the plane Gibbs specification, and uniqueness gives the stated convergence.
+\end{proof}
+
+\begin{corollary}\label{cor:B2D}
+For real $t,u\in(0,r_0)$ one has \eqref{eq:Bcorr}. The function $u\mapsto B(t^2,u^2)$ is holomorphic on a neighborhood of $|u|\le r_0$ with Taylor expansion $\sum_{m\ge0}R_{m,1}(t^2)u^{2m}$, and each $R_{m,1}(x)$ is holomorphic on $|x|<r_0^2$.
+\end{corollary}
+
+\begin{proof}
+By uniform convergence on $\mathcal D_{r_0}$ and Cauchy's formula in $w$, $[w^2]\Phi_{L,M}\to B(t^2,u^2)$ uniformly on $|t|,|u|\le r_0$; the assertions on holomorphy follow. For real $t,u\in(0,r_0)$, Proposition~\ref{prop:interlayer}, Lemma~\ref{lem:saw} (which gives an $L$-independent summable majorant) and dominated convergence as $L,M\to\infty$ yield \eqref{eq:Bcorr}.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The cylinder formula and the infinite-plane form-factor representation}
+\label{sec:cylinder}
+
+Consider the two-dimensional Ising model on an infinite cylinder of circumference $N\ge1$: infinite in the direction $r\in\Z$ with coupling $K_1>0$, periodic of length $N$ in the direction $s\in\Z/N\Z$ with coupling $K_2>0$. Put $K_1^\ast:=\operatorname{arctanh}(e^{-2K_1})$,
+\[
+\boldsymbol\theta_p^{(N)}:=\Bigl\{\frac{2\pi j}{N}:0\le j<N\Bigr\},\qquad
+\boldsymbol\theta_a^{(N)}:=\Bigl\{\frac{2\pi(j+\frac12)}{N}:0\le j<N\Bigr\},
+\]
+and define $\gamma(q)>0$ by
+\begin{equation}\label{eq:gamma}
+\cosh\gamma(q)=\cosh2K_1^\ast\cosh2K_2-\sinh2K_1^\ast\sinh2K_2\cos q=\frac{(1+t^2)(1+u^2)-2u(1-t^2)\cos q}{2t(1-u^2)} .
+\end{equation}
+Define
+\begin{align}
+\xi&:=\bigl|1-(\sinh2K_1\sinh2K_2)^{-2}\bigr|^{1/4}, &
+\Lambda_N^{-1}&:=\tfrac12\sum_{\theta\in\boldsymbol\theta_a^{(N)}}\gamma(\theta)-\tfrac12\sum_{\theta\in\boldsymbol\theta_p^{(N)}}\gamma(\theta),\notag\\
+e^{\nu_N(\theta)}&:=\frac{\prod_{\theta'\in\boldsymbol\theta_a^{(N)}}\sinh\frac{\gamma(\theta)+\gamma(\theta')}{2}}{\prod_{\theta'\in\boldsymbol\theta_p^{(N)}}\sinh\frac{\gamma(\theta)+\gamma(\theta')}{2}}, &
+\xi_T^{(N)}&:=\prod_{\theta\in\boldsymbol\theta_p^{(N)}}e^{\nu_N(\theta)/4}\prod_{\theta\in\boldsymbol\theta_a^{(N)}}e^{-\nu_N(\theta)/4},\label{eq:defs}
+\end{align}
+and, for $n\ge0$ (with $g_0^{(N)}\equiv1$),
+\begin{equation}\label{eq:gn}
+g_n^{(N)}(r,s):=\frac{1}{n!N^n}\Bigl[\frac{u(1-t^2)}{t(1-u^2)}\Bigr]^{n^2/2}\sum_{q_1,\dots,q_n\in\boldsymbol\theta_p^{(N)}}\prod_{j=1}^n\frac{e^{-|r|\gamma(q_j)+isq_j-\nu_N(q_j)}}{\sinh\gamma(q_j)}\prod_{1\le i<j\le n}\frac{\sin^2\frac{q_i-q_j}{2}}{\sinh^2\frac{\gamma(q_i)+\gamma(q_j)}{2}} .
+\end{equation}
+
+\begin{externaltheorem}[Iorgov--Lisovyy, Bugrij--Lisovyy]\label{ext:IL}
+In the ferromagnetic phase $K_1^\ast<K_2$ (equivalently $\sinh2K_1\sinh2K_2>1$), for all $N\ge1$ and $(r,s)\in\Z\times(\Z/N\Z)$ the cylinder two-point function is
+\begin{equation}\label{eq:cyl-ferro}
+C^{(N)}(r,s;t,u)=\xi\,\xi_T^{(N)}\,e^{-|r|/\Lambda_N}\sum_{\substack{0\le n\le N\\ n\ \mathrm{even}}}g_n^{(N)}(r,s).
+\end{equation}
+\end{externaltheorem}
+
+This is Theorem~6.1 of Iorgov--Lisovyy~\cite{IorgovLisovyy2011} combined with the transfer-matrix spectral decomposition of their Section~2 (vacuum sector, translation phases $e^{is\sum q_j}$, equivalent to their $e^{-is\sum q_j}$ in Eq.~(2.14) by the reflection $q_j\mapsto-q_j$ of $\boldsymbol\theta_p^{(N)}$), and the explicit finite-cylinder formulas in both phases of Bugrij--Lisovyy~\cite[Section~4, Eqs.~(37)--(39)]{BugrijLisovyy2004} (with $\nu_N=\eta_N+\Lambda_N^{-1}$ in the notation of the latter). This is the model-specific input stated in Section~\ref{sec:intro}.
+
+\begin{proposition}[Paramagnetic continuation on the finite cylinder]\label{prop:para}
+In the paramagnetic phase $K_1^\ast>K_2$ (equivalently $\sinh2K_1\sinh2K_2<1$), for every $N\ge1$ and $(r,s)$,
+\begin{equation}\label{eq:cyl-para}
+C^{(N)}(r,s;t,u)=\xi\,\xi_T^{(N)}\,e^{-|r|/\Lambda_N}\sum_{\substack{1\le n\le N\\ n\ \mathrm{odd}}}g_n^{(N)}(r,s),
+\end{equation}
+with the same definitions \eqref{eq:gamma}--\eqref{eq:gn}.
+\end{proposition}
+
+\begin{proof}
+Fix $N,K_2,(r,s)$. Let $V$ be the symmetric transfer matrix along the infinite direction. Its entries are positive and real-analytic for $K_1^\ast\in(0,\infty)$. The Perron eigenvalue $\lambda_0>0$ is simple, and the eigenvalue and its rank-one spectral projection $P_0$ are locally analytic by a resolvent contour around that eigenvalue. With $D_s$ denoting the diagonal spin operator at position $s$, the longitudinal transfer limit gives
+\[
+C^{(N)}(r,s)=\lambda_0^{-|r|}\operatorname{tr}(P_0D_0 V^{|r|}D_s) .
+\]
+This follows by taking the limit of the finite-cylinder trace normalized by the partition function and using reflection in the infinite direction for $r<0$. In particular the correlation is real-analytic in $K_1^\ast$ on $(0,\infty)$. Let $\tilde\gamma_0:=2(K_2-K_1^\ast)$; it equals $+\gamma(0)$ for $K_1^\ast<K_2$ and $-\gamma(0)$ for $K_1^\ast>K_2$. For $\theta\in(\boldsymbol\theta_a^{(N)}\cup\boldsymbol\theta_p^{(N)})\setminus\{0\}$, \eqref{eq:gamma} gives $\cosh\gamma(\theta)-\cosh\tilde\gamma_0=\sinh2K_1^\ast\sinh2K_2\,(1-\cos\theta)>0$, so $\gamma(\theta)>|\tilde\gamma_0|$ on $(0,\infty)$ and $\sinh\frac{\gamma(\theta)+\tilde\gamma_0}{2}>0$ is real-analytic. The two factors in \eqref{eq:cyl-ferro} that are singular at $\tilde\gamma_0=0$ are desingularized:
+\begin{gather*}
+\frac{1-(\sinh2K_1\sinh2K_2)^{-2}}{\sinh\tilde\gamma_0}=\frac{\sinh2(K_2+K_1^\ast)}{\sinh^22K_2}>0,\\
+\frac{e^{-\nu_N(0)}}{\sinh\tilde\gamma_0}=\frac{\prod_{\theta'\in\boldsymbol\theta_p^{(N)}\setminus\{0\}}\sinh\frac{\tilde\gamma_0+\gamma(\theta')}{2}}{\prod_{\theta'\in\boldsymbol\theta_a^{(N)}}\sinh\frac{\tilde\gamma_0+\gamma(\theta')}{2}}>0 ,
+\end{gather*}
+with all other hyperbolic factors in $(\xi\xi_T^{(N)})^4$ positive and real-analytic. In $g_n^{(N)}$ any tuple with $q_i=q_j$ ($i\ne j$) vanishes through $\sin^2\frac{q_i-q_j}{2}=0$; so $g_n^{(N)}$ is a sum over $n$-element subsets $Q\subset\boldsymbol\theta_p^{(N)}$, in which $q=0$ occurs at most once. Hence every subset summand of \eqref{eq:cyl-ferro} is real-analytic on $(0,\infty)$, and by the identity principle \eqref{eq:cyl-ferro} continues to $K_1^\ast>K_2$ by replacing $\gamma(0)$ by $-\gamma(0)$.
+
+Now set $\tilde\gamma_0=-\gamma(0)$. Using
+$\sinh\frac{\gamma(\theta)-\gamma(0)}{2}=\frac{\sinh2K_2}{\sinh2K_1}\frac{\sin^2(\theta/2)}{\sinh\frac{\gamma(\theta)+\gamma(0)}{2}}$ for $\theta\in(0,2\pi)$ and the products $\prod_{\boldsymbol\theta_a^{(N)}}\sin^2\frac{\theta'}{2}=4^{-(N-1)}$, $\prod_{\boldsymbol\theta_p^{(N)}\setminus\{0\}}\sin^2\frac{\theta'}{2}=N^24^{-(N-1)}$, one obtains the transformations of Iorgov--Lisovyy's Remark~6.2:
+\[
+e^{-\nu_N(\theta)}\big|_{\tilde\gamma_0=-\gamma(0)}=e^{-\nu_N(\theta)}\frac{\sinh2K_2}{\sinh2K_1}\frac{\sin^2\frac\theta2}{\sinh^2\frac{\gamma(\theta)+\gamma(0)}{2}}\ (\theta\ne0),\qquad
+\Lambda_N^{-1}\big|_{\tilde\gamma_0=-\gamma(0)}=\Lambda_N^{-1}+\gamma(0),
+\]
+\begin{gather*}
+\frac{e^{-\nu_N(0)}}{N\sinh\tilde\gamma_0}\bigg|_{\tilde\gamma_0=-\gamma(0)}=\frac{\sinh2K_1}{\sinh2K_2}\Bigl(\frac{e^{-\nu_N(0)}}{N\sinh\gamma(0)}\Bigr)^{-1},\\
+(\xi\xi_T^{(N)})\big|_{\tilde\gamma_0=-\gamma(0)}=\xi\xi_T^{(N)}\sqrt{\tfrac{\sinh2K_2}{\sinh2K_1}}\,\frac{e^{-\nu_N(0)}}{N\sinh\gamma(0)} .
+\end{gather*}
+The map $Q\mapsto Q\triangle\{0\}$ is a bijection from even-cardinality subsets of $\boldsymbol\theta_p^{(N)}$ onto odd-cardinality subsets. If $0\notin Q$ with $|Q|=2l$, the anisotropy exponent becomes $\frac{(2l)^2}2+\frac12+2l=\frac{(2l+1)^2}{2}$, the factor $e^{-\nu_N(0)}/(N\sinh\gamma(0))$ and the pair factors with $0$ are created, and the decay exponent becomes $-|r|(\Lambda_N^{-1}+\sum_{q\in Q\cup\{0\}}\gamma(q))$. If $0\in Q$ with $|Q|=2l+2$, the exponent becomes $\frac{(2l+2)^2}{2}+\frac12-1-(2l+1)=\frac{(2l+1)^2}2$, the factor $e^{-\nu_N(0)}/(N\sinh\gamma(0))$ and all pair factors with $0$ cancel, and the decay exponent becomes $-|r|(\Lambda_N^{-1}+\sum_{q\in Q\setminus\{0\}}\gamma(q))$. Re-indexing over all odd-cardinality subsets gives \eqref{eq:cyl-para}.
+\end{proof}
+
+For $n$ odd define
+\begin{equation}\label{eq:Cn}
+C_n(r,s;t,u):=\frac{\Xi(t,u)}{n!}\Bigl[\frac{u(1-t^2)}{t(1-u^2)}\Bigr]^{n^2/2}\int_{[0,2\pi]^n}\prod_{j=1}^n\frac{e^{-|r|\gamma(q_j)+isq_j}}{\sinh\gamma(q_j)}\prod_{i<j}\frac{\sin^2\frac{q_i-q_j}2}{\sinh^2\frac{\gamma(q_i)+\gamma(q_j)}2}\prod_{j=1}^n\frac{dq_j}{2\pi},
+\end{equation}
+where $\Xi(t,u):=\bigl[(\sinh2K_1\sinh2K_2)^{-2}-1\bigr]^{1/4}>0$.
+
+\begin{proposition}[Infinite-plane representation]\label{prop:PF}
+Fix $t\in(0,r_0)$. There is $u_*(t)\in(0,r_0]$ such that for all real $u\in(0,u_*(t))$ and all $(r,s)\in\Z^2$,
+\begin{equation}\label{eq:PF}
+\Corr(r,s;t,u)=\sum_{n\ge1,\ n\text{ odd}}C_n(r,s;t,u).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose $u_*(t)$ so small that for $u\in(0,u_*(t))$: (a) $\sinh2K_1\sinh2K_2<1$, so that by Proposition~\ref{prop:cluster}(2) $C^{(N)}\to\Corr$; (b) $\gamma(q)\ge\gamma(0)\ge\frac12\log(1/t)>0$, so $c_1:=\sinh\gamma(0)>0$; (c) $\frac{u(1-t^2)}{c_1^2t(1-u^2)}\le\frac12$.
+
+For a $2\pi$-periodic $C^3$ function $g=\sum_k\hat g(k)e^{ik\theta}$ one has $\sum_{\boldsymbol\theta_a^{(N)}}g-\sum_{\boldsymbol\theta_p^{(N)}}g=-2N\sum_{m\ \mathrm{odd}}\hat g(mN)$, and three integrations by parts give $|\hat g(k)|\le\|g'''\|_\infty|k|^{-3}$, whence $|\sum_{\boldsymbol\theta_a^{(N)}}g-\sum_{\boldsymbol\theta_p^{(N)}}g|\le6\|g'''\|_\infty N^{-2}$. Applying this to $g=\gamma$ and $g=f_q:=\ln\sinh\frac{\gamma(q)+\gamma(\cdot)}2$ (whose $C^3$ norms are bounded uniformly in $q$, as $\gamma\ge\gamma(0)>0$ is smooth), we get $\Lambda_N^{-1}=O(N^{-2})$, $\sup_q|\nu_N(q)|=O(N^{-2})$ and $|\ln\xi_T^{(N)}|\le\frac N2\sup_q|\nu_N(q)|=O(N^{-1})$. Hence $\xi_T^{(N)}\to1$ and $e^{-\nu_N(q)}\le C_0(t,u)$ uniformly in $N$ and $q$.
+
+For odd $n\le N$, using $|e^{-|r|\gamma+isq}|\le1$, $\sinh\gamma\ge c_1$, $\sinh\frac{\gamma(q_i)+\gamma(q_j)}2\ge c_1$ and $\sin^2\le1$,
+\[
+|g_n^{(N)}(r,s)|\le\frac{C_0^n}{n!}\Bigl[\frac{u(1-t^2)}{c_1^2t(1-u^2)}\Bigr]^{n^2/2}\le\frac{C_0^n}{n!}2^{-n^2/2},
+\]
+which is independent of $N$ and summable over odd $n$. For each fixed $n$ the Riemann sum $g_n^{(N)}$ converges to $\Xi^{-1}C_n$ as $N\to\infty$: indeed $\xi=\Xi$ in the paramagnetic phase, and $e^{-\nu_N}\to1$ uniformly. Dominated convergence in $\ell^1$ applied to \eqref{eq:cyl-para} yields \eqref{eq:PF}.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Complex form-factor analysis and sector rationality}
+\label{sec:analysis}
+
+Fix $t\in(0,1)$. For $u\in\C\setminus\{\pm1\}$ and $\omega\in\C\setminus\{0\}$ put
+\[
+\tilde\alpha:=\frac{1+t}{1-t}u,\qquad\beta:=\frac{1-t}{1+t}u,\qquad
+A(\omega;t,u):=\frac{(1+t^2)(1+u^2)-u(1-t^2)(\omega+\omega^{-1})}{2t(1-u^2)} .
+\]
+
+\begin{lemma}[Factorization and contraction]\label{lem:rho}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Identically in $\Q(t,u,\omega)$,
+\[
+A-1=\frac{(1-t)^2}{2t(1-u^2)}(1-\tilde\alpha\omega)(1-\tilde\alpha\omega^{-1}),\quad
+A+1=\frac{(1+t)^2}{2t(1-u^2)}(1-\beta\omega)(1-\beta\omega^{-1}),
+\]
+\begin{equation}\label{eq:A2m1}
+A^2-1=\Bigl(\frac{1-t^2}{2t(1-u^2)}\Bigr)^2(1-\tilde\alpha\omega)(1-\tilde\alpha\omega^{-1})(1-\beta\omega)(1-\beta\omega^{-1}).
+\end{equation}
+\item Let $\epsilon_0(t):=\min\bigl(\frac{1-t}{5(1+t)},\frac{t(1-t)}{92},\frac12(2+\frac{16t^2}{(1-t^2)^2}+1)^{-1/2}\bigr)$ and $t_1:=\frac{1+t}2$. On $\Omega_t^\circ:=\{|u|<\frac65\epsilon_0(t),\ \frac25<|\omega|<\frac52\}$, the four quantities $\tilde\alpha\omega^{\pm1},\beta\omega^{\pm1}$ have modulus $<\frac35$, and on $\Omega_t:=\{|u|\le\epsilon_0(t),\ \frac12\le|\omega|\le2\}\subset\Omega_t^\circ$ they have modulus $\le\frac25$. With principal binomial square roots on $|\zeta|<1$ put
+\[
+S(\omega;t,u):=\frac{1-t^2}{2t(1-u^2)}\sqrt{1-\tilde\alpha\omega}\sqrt{1-\tilde\alpha\omega^{-1}}\sqrt{1-\beta\omega}\sqrt{1-\beta\omega^{-1}},\qquad\rho:=A-S .
+\]
+These are jointly holomorphic in $(u,\omega)\in\Omega_t^\circ$, and $S^2=A^2-1$, $\rho+\rho^{-1}=2A$, $S=\frac{1-\rho^2}{2\rho}$, $\rho(\omega;t,0)=t$. For real $u\in(0,\epsilon_0(t))$ and $|\omega|=1$, $\omega=e^{iq}$, one has $S=\sinh\gamma(q)>0$ and $\rho=e^{-\gamma(q)}\in(0,1)$. Uniformly on $\Omega_t$,
+\begin{equation}\label{eq:rhobounds}
+|S|\ge\frac{2(1-t^2)}{17t},\qquad|\rho|\le t_1<1,\qquad|1-\rho(\omega_1)\rho(\omega_2)|\ge1-t_1^2>0 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is a direct polynomial expansion. For (2): on $\Omega_t$, $|u|\le\frac15$ and $|\omega|^{\pm1}\le2$ give $|\tilde\alpha\omega^{\pm1}|,|\beta\omega^{\pm1}|\le\frac25$ and $|1-u^2|\in[\frac{15}{16},\frac{17}{16}]$; on $\Omega_t^\circ$ they are $<\frac65\cdot\frac15\cdot\frac52=\frac35$. For $|\zeta|\le\frac12$ one has $|\sqrt{1-\zeta}|\in[2^{-1/2},(3/2)^{1/2}]$ and $|\sqrt{1-\zeta}-1|=|\zeta|/|\sqrt{1-\zeta}+1|\le|\zeta|$ because $\mathrm{Re}\sqrt{1-\zeta}>0$. Therefore $|S|\ge\frac{1-t^2}{2t}\frac{16}{17}2^{-2}=\frac{2(1-t^2)}{17t}$. With $\tau:=\frac{2(1+t)}{1-t}\epsilon_0\le\frac25$ and $A_0:=A(\omega;t,0)=\frac{1+t^2}{2t}$, $|\prod_{j=1}^4\sqrt{1-\zeta_j}-1|\le\tau(1+\frac32+\frac94+\frac{27}8)<9\tau$. Since $A-A_0=\frac{2(1+t^2)u^2-u(1-t^2)(\omega+\omega^{-1})}{2t(1-u^2)}$ and $\epsilon_0\le\frac14$, $|A-A_0|\le\frac{2\epsilon_0}{t}$ and $|S-\frac{1-t^2}{2t}|\le\frac{44\epsilon_0}{t}$. Hence $|\rho-t|\le\frac{46\epsilon_0}t\le\frac{1-t}2$ and $|\rho|\le t_1$. The remaining identities follow from $(A-S)(A+S)=1$; the last bound in \eqref{eq:rhobounds} follows from $|\rho|\le t_1$.
+\end{proof}
+
+For odd $n\ge1$ define
+\[
+P_n(t,u):=\frac12\Bigl(\frac{1-t^2}{t}\Bigr)^{a_n+1}u^{a_n}(1-u^2)^{-n^2/2}\psi(t,u),\qquad\psi(t,u):=\Bigl[1-\Bigl(2+\frac{16t^2}{(1-t^2)^2}\Bigr)u^2+u^4\Bigr]^{1/4},
+\]
+with principal branches equal to $1$ at $u=0$.
+
+\begin{lemma}[Prefactor and parity]\label{lem:prefactor}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item On $|u|<\frac65\epsilon_0(t)$, $P_n(t,u)$ is single-valued and holomorphic with a zero of order $a_n$ at $u=0$, equals $\Xi(t,u)\bigl[\frac{u(1-t^2)}{t(1-u^2)}\bigr]^{n^2/2}$ for real $u\in(0,\epsilon_0(t))$, and for $|u|\le\epsilon_0(t)$ satisfies $|P_n(t,u)|\le\frac{1-t^2}t\bigl(2\max(1,\frac{1-t^2}t)\bigr)^{n^2}|u|^{a_n}$.
+\item For $(r,s)\in\Z^2$, the function
+\begin{equation}\label{eq:Cnhol}
+\begin{aligned}
+C_n(r,s;t,u):=\frac{P_n(t,u)}{n!}\oint_{|\omega_1|=1}\!\!\cdots\oint_{|\omega_n|=1}&\prod_{j=1}^n\frac{\rho(\omega_j)^{|r|}\omega_j^s}{S(\omega_j)}\\
+&\times\prod_{i<j}\Bigl(-\frac{(\omega_i-\omega_j)^2}{\omega_i\omega_j}\frac{\rho(\omega_i)\rho(\omega_j)}{(1-\rho(\omega_i)\rho(\omega_j))^2}\Bigr)\prod_{j=1}^n\frac{d\omega_j}{2\pi i\omega_j}
+\end{aligned}
+\end{equation}
+is continuous on the closed disk $|u|\le\epsilon_0(t)$ and holomorphic on the open disk $|u|<\epsilon_0(t)$, extends \eqref{eq:Cn} (substituting $\omega_j=e^{iq_j}$, $S=\sinh\gamma$, $\rho=e^{-\gamma}$ and $\frac{\rho_i\rho_j}{(1-\rho_i\rho_j)^2}\cdot(-\frac{(\omega_i-\omega_j)^2}{\omega_i\omega_j})=\frac{\sin^2\frac{q_i-q_j}2}{\sinh^2\frac{\gamma_i+\gamma_j}2}$), and satisfies $C_n(r,s;t,-u)=(-1)^sC_n(r,s;t,u)$ on $|u|\le\epsilon_0(t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For real $u\in(0,\epsilon_0)$, $\Xi(t,u)=\frac12(\frac{1-t^2}t)^{1/2}u^{-1/2}\psi(t,u)$, and multiplying by $[u(1-t^2)/(t(1-u^2))]^{a_n+1/2}$ turns all half-integer powers into integer powers. By the definition of $\epsilon_0$, $|(2+\frac{16t^2}{(1-t^2)^2})u^2-u^4|\le\frac12$ on $|u|\le\epsilon_0$ (and $<\frac9{25}$ on $|u|<\frac65\epsilon_0$), so $\psi$ is holomorphic there with $|\psi|\le(3/2)^{1/4}<2$, and $|(1-u^2)^{-n^2/2}|\le(16/15)^{n^2/2}<2^{n^2}$. (2) For $|u|\le\epsilon_0(t)$ and $|\omega_j|=1$, Lemma~\ref{lem:rho}(2) ensures $|S(\omega_j)|\ge\frac{2(1-t^2)}{17t}>0$ and $|1-\rho(\omega_i)\rho(\omega_j)|\ge1-t_1^2>0$, while $P_n$, $S$ and $\rho$ are holomorphic in $u$ on $|u|<\frac65\epsilon_0(t)$; hence the integrand is continuous on $\{|u|\le\epsilon_0(t)\}\times\mathbb{T}^n$ and holomorphic in $u$ on $|u|<\epsilon_0(t)$, yielding continuity on $|u|\le\epsilon_0(t)$ and holomorphicity on $|u|<\epsilon_0(t)$. Under $(u,\omega_j)\mapsto(-u,-\omega_j)$, $A,S,\rho$ and $-(\omega_i-\omega_j)^2/(\omega_i\omega_j)$ are invariant, $P_n(t,-u)=P_n(t,u)$ because $a_n$ is even, and $\prod_j(-\omega_j)^s=(-1)^{ns}\prod_j\omega_j^s=(-1)^s\prod_j\omega_j^s$ since $n$ is odd.
+\end{proof}
+
+\begin{proposition}[Contour shift, normal convergence, finite sectors]\label{prop:normal}
+Fix $t\in(0,1)$. There are constants $\mathsf c(t)>0$ and $\mathsf a(t)\ge1$ such that for every odd $n$, all $(r,s)\in\Z^2$ and all $|u|\le\epsilon_0(t)$,
+\begin{equation}\label{eq:Cnbound}
+|C_n(r,s;t,u)|\le\frac{\mathsf c(t)\,\mathsf a(t)^{n^2}}{n!}\,|u|^{a_n}\,t_1^{n|r|}\,2^{-n|s|}.
+\end{equation}
+Put $\epsilon_1(t):=\min(\epsilon_0(t),(4\mathsf a(t)^2)^{-1})$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The quadruple series $\frac12\sum_{(r,s)\ne(0,0)}\sum_{p,q\ \mathrm{odd}}C_pC_q$ converges absolutely and uniformly on $|u|\le\epsilon_1(t)$ to a function $G_t(u)$ continuous there and holomorphic on $|u|<\epsilon_1(t)$.
+\item For all $t\in(0,r_0)$ and $m\ge0$,
+\begin{equation}\label{eq:sectorsum}
+R_{m,1}(t^2)=\sum_{\substack{p,q\ge1\ \mathrm{odd}\\ p^2+q^2\le4m+2}}\widetilde S^{(m)}_{p,q}(t),\qquad
+\widetilde S^{(m)}_{p,q}(t):=\frac12\sum_{(r,s)\ne(0,0)}[u^{2m}]\bigl(C_p(r,s;t,u)C_q(r,s;t,u)\bigr).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For fixed $|u|\le\epsilon_0(t)$, Lemma~\ref{lem:rho} shows that $S$ and $\rho$ are holomorphic on $\{\frac25<|\omega|<\frac52\}$ with $S\ne0$ and $|\rho|\le t_1<1$ on $\{\frac12\le|\omega|\le2\}$. By continuity there is an open annulus $U\supset\{\frac12\le|\omega|\le2\}$ on which $|\rho|<1$, so $1-\rho_i\rho_j\ne0$ and the integrand of \eqref{eq:Cnhol} is holomorphic on $U^n$. Let $r_s:=\frac12$ if $s>0$, $r_s:=2$ if $s<0$, $r_s:=1$ if $s=0$. By iterated Cauchy deformation in $U^n$ shift all circles $|\omega_j|=1$ to $|\omega_j|=r_s$. With $\omega_j=r_se^{i\theta_j}$: $|\omega_j^s|=2^{-|s|}$ (for $s\neq0$), $|d\omega_j/(2\pi i\omega_j)|=d\theta_j/2\pi$, and $-(\omega_i-\omega_j)^2/(\omega_i\omega_j)=4\sin^2\frac{\theta_i-\theta_j}{2}\in[0,4]$ (the radius cancels). By \eqref{eq:rhobounds}, $|\rho_j|^{|r|}\le t_1^{|r|}$, $|S_j|^{-1}\le M_1(t):=\frac{17t}{2(1-t^2)}$ and $|\rho_i\rho_j/(1-\rho_i\rho_j)^2|\le t_1^2(1-t_1^2)^{-2}$. With $M_2(t):=4t_1^2(1-t_1^2)^{-2}$, $\mathsf c(t):=\frac{1-t^2}t$ and $\mathsf a(t):=2\max(1,\frac{1-t^2}t)\max(1,M_1)\max(1,M_2)^{1/2}$, together with Lemma~\ref{lem:prefactor}(1), this gives \eqref{eq:Cnbound}.
+
+On $|u|\le\epsilon_1(t)$, since $n^2=1+2a_n$, $\mathsf a^{n^2}|u|^{a_n}=\mathsf a(\mathsf a^2|u|)^{a_n}\le\mathsf a\,4^{-a_n}$. Hence
+\[
+\sum_{p,q}\sum_{(r,s)\ne0}\sup_{|u|\le\epsilon_1}|C_pC_q|\le\Bigl(\sum_{r\in\Z}t_1^{2|r|}\Bigr)\Bigl(\sum_{s\in\Z}2^{-2|s|}\Bigr)\Bigl(\sum_{n\ \mathrm{odd}}\frac{\mathsf c\,\mathsf a}{n!}4^{-a_n}\Bigr)^2<\infty ,
+\]
+and the Weierstrass $M$-test proves (1) and that Taylor coefficients may be extracted termwise. For $t\in(0,r_0)$, Proposition~\ref{prop:PF} and Corollary~\ref{cor:B2D} give $G_t(u)=B(t^2,u^2)$ on a real interval $(0,\min(r_0,u_*(t),\epsilon_1(t)))$; by the identity theorem $[u^{2m}]B(t^2,u^2)=[u^{2m}]G_t$. As $C_pC_q=O(u^{a_p+a_q})$, terms with $a_p+a_q>2m$, i.e.\ $p^2+q^2>4m+2$, vanish, which gives \eqref{eq:sectorsum}.
+\end{proof}
+
+Let $\mathcal R:=\Q[t,t^{-1},(1-t^2)^{-1}]$.
+
+\begin{proposition}[Fixed-sector rationality and pole localization]\label{prop:sector}
+Let $m\ge0$ and let $p,q\ge1$ be odd with $\ell:=(p+q)/2$ and $a_p+a_q\le2m$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $[u^{2m}](C_p(r,s;t,u)C_q(r,s;t,u))=0$ whenever $(p+q)|s|>2m-a_p-a_q$.
+\item There is a unique rational function $S^{(m)}_{p,q}\in\Q(x)$ with $\widetilde S^{(m)}_{p,q}(t)=S^{(m)}_{p,q}(t^2)$ for all $t\in(0,1)$, and
+\[
+S^{(m)}_{p,q}\in\Q\bigl[x,x^{-1},(1-x)^{-1},(1-x^\ell)^{-1}\bigr].
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\frac{1+t}{1-t}=\frac{(1+t)^2}{1-t^2}$ and $\frac{1-t}{1+t}=\frac{(1-t)^2}{1-t^2}$ lie in $\mathcal R$, in the expansion $\rho(\omega;t,u)=t(1+\Delta(\omega;t,u))$ the coefficient of $u^k$ lies in $\mathcal R[\omega,\omega^{-1}]$ and has Laurent degree $\le k$ in $\omega$. Consequently $[u^k]\rho^{|r|}=t^{|r|}\sum_{j\le k}|r|^jQ_{k,j}(\omega;t)$ with $Q_{k,j}\in\mathcal R[\omega^{\pm1}]$ of Laurent degree $\le k$. In $S^{-1}=2\rho/(1-\rho^2)$ and $\rho_i\rho_j/(1-\rho_i\rho_j)^2$, expansion around $\rho=t$ divides only by powers of $1-t^2$, so the $u^k$-coefficients lie in $\mathcal R[\omega_i^{\pm1},\omega_j^{\pm1}]$ with total Laurent degree $\le k$. Each $[u^{a_n+k}]P_n$ lies in $\mathcal R$, and each factor $-(\omega_i-\omega_j)^2/(\omega_i\omega_j)$ has total homogeneous degree $0$. Hence every monomial $\omega_1^{e_1}\cdots\omega_n^{e_n}$ in $[u^{a_n+d}]$ of the integrand of \eqref{eq:Cnhol} (apart from $(\omega_1\cdots\omega_n)^s$) satisfies $|e_1+\dots+e_n|\le d$. The constant term vanishes unless $e_j=-s$ for all $j$, which needs $n|s|\le d$. For $C_pC_q$ at order $u^{2m}$ we have $d_1+d_2=2m-a_p-a_q$ and the requirement $(p+q)|s|\le d_1+d_2$, proving (1).
+
+For the finitely many surviving $s$ the coefficient has the form
+\[
+[u^{2m}](C_pC_q)=t^{2\ell|r|}\sum_{j=0}^{2m-a_p-a_q}|r|^jc_{p,q,m,s,j}(t),\qquad c_{p,q,m,s,j}\in\mathcal R .
+\]
+Summing over $r\in\Z$ (omitting $r=0$ if $s=0$), with $\sum_{r\ge1}r^jv^r=(v\partial_v)^j\frac v{1-v}\in\Z[v,(1-v)^{-1}]$ and $v=t^{2\ell}=x^\ell$, gives $\widetilde S^{(m)}_{p,q}(t)\in\mathcal R[(1-t^{2\ell})^{-1}]$. Finally apply the ring automorphism $t\mapsto-t$ of $\mathcal R[\omega_1^{\pm1},\dots,\omega_n^{\pm1}][[u]]$: it swaps $\tilde\alpha\leftrightarrow\beta$, leaves $\prod_{j=1}^4\sqrt{1-\zeta_j}$ invariant, changes the signs of $A,S,\rho,P_n$ (the latter since $a_n+1$ is odd), multiplies $\prod_j\rho_j^{|r|}/S_j$ by $(-1)^{n(|r|+1)}=(-1)^{|r|+1}$ ($n$ odd) and fixes the pair factors. Hence $[u^k]C_n(r,s;-t,u)=(-1)^{|r|}[u^k]C_n(r,s;t,u)$, so $[u^{2m}](C_pC_q)$ is invariant under $t\mapsto-t$, $\widetilde S^{(m)}_{p,q}$ is even in $t$, and equals $S^{(m)}_{p,q}(t^2)$ for a unique $S^{(m)}_{p,q}\in\Q[x,x^{-1},(1-x)^{-1},(1-x^\ell)^{-1}]$.
+\end{proof}
+
+\begin{proposition}[Leading-order evaluation]\label{prop:leading}
+For every odd $n\ge1$ and $(r,s)\in\Z^2$,
+\begin{equation}\label{eq:lead}
+[u^{a_n}]\,C_n(r,s;t,u)=\delta_{s,0}\,2^{n-1}\Bigl(\frac t{1-t^2}\Bigr)^{a_n}t^{n|r|}.
+\end{equation}
+Consequently, for every $k\ge2$ and every pair $(p,q)$ with $p+q=2k$ and $m(p,q)=m_k$,
+\begin{equation}\label{eq:leadsum}
+S^{(m_k)}_{p,q}(x)=\frac{2^{2k-2}x^{m_k+k}}{(1-x)^{2m_k}(1-x^k)},\qquad\sum_{\substack{p,q\ \mathrm{odd},\ p+q=2k\\ m(p,q)=m_k}}S^{(m_k)}_{p,q}(x)=T_k(x).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Setting $u=0$ in all factors of \eqref{eq:Cnhol} other than $u^{a_n}$: $[u^{a_n}]P_n=\frac12(\frac{1-t^2}t)^{a_n+1}$, $\rho=t$, $S^{-1}=\frac{2t}{1-t^2}$, and the pair factor is $(\frac t{1-t^2})^2(-\frac{(\omega_i-\omega_j)^2}{\omega_i\omega_j})$. The torus integral is the Laurent constant term evaluated in Lemma~\ref{lem:vdm} as $\delta_{s,0}n!$, cancelling $1/n!$. Collecting powers: $2^{n-1}$, $t^{n|r|}$, and $(\frac t{1-t^2})^{-(a_n+1)+n+n(n-1)}=(\frac t{1-t^2})^{a_n}$, which is \eqref{eq:lead}. For a minimizing pair, $a_p+a_q=2m_k$, so $[u^{2m_k}](C_pC_q)=([u^{a_p}]C_p)([u^{a_q}]C_q)=\delta_{s,0}2^{2k-2}x^{m_k}(1-x)^{-2m_k}x^{k|r|}$. Since $\frac12\sum_{r\ne0}x^{k|r|}=\frac{x^k}{1-x^k}$, the first formula of \eqref{eq:leadsum} follows, and by Lemma~\ref{lem:extremal}(1) there is one minimizing pair for odd $k$ and two for even $k$, so the sum equals $T_k(x)$ with $A_k=2^{2k-2}$ ($k$ odd) or $2\cdot2^{2k-2}=2^{2k-1}$ ($k$ even).
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proofs of the main results}
+\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Fix $m\ge0$ and set $Q_m:=\sum_{p,q\ \mathrm{odd},\ m(p,q)\le m}S^{(m)}_{p,q}\in\Q(x)$ (Proposition~\ref{prop:sector}(2)). By Corollary~\ref{cor:B2D}, $R_{m,1}$ is holomorphic on $|x|<r_0^2$; by Proposition~\ref{prop:normal}(2), $R_{m,1}(x)=Q_m(x)$ for real $x\in(0,r_0^2)$. Writing $Q_m=P_m/D_m$ with $P_m,D_m\in\Q[x]$, $D_m\ne0$, the holomorphic function $D_mR_{m,1}-P_m$ vanishes on $(0,r_0^2)$ and hence on $|x|<r_0^2$. Thus $R_{m,1}=Q_m\in\Q(x)$, and $R_{m,1}$ is regular at $0$ because it is holomorphic there.
+
+Fix $k\ge2$ and a primitive $k$-th root of unity $\zeta$. If $m<m_k$ and $(p,q)$ enters $Q_m$, then $m(p,q)\le m<m_k$, so by Lemma~\ref{lem:extremal} $\ell=(p+q)/2<k$ (otherwise $m(p,q)\ge m_\ell\ge m_k>m$). By Proposition~\ref{prop:sector}(2), $S^{(m)}_{p,q}\in\Q[x,x^{-1},(1-x)^{-1},(1-x^\ell)^{-1}]$ with $1\le\ell<k$, hence $R_{m,1}\in\mathcal O_k$ and $R_{m,1}$ is regular at $\zeta$; this is (i).
+
+For $m=m_k$ partition the index set of $Q_{m_k}$ by $\ell=(p+q)/2$. If $\ell>k$ then $m(p,q)\ge m_\ell>m_k$ by Lemma~\ref{lem:extremal}(2), so no such pair occurs. If $\ell=k$, then $m(p,q)\le m_k$ holds iff $(p,q)$ is a minimizing pair, and the sum of these terms is $T_k$ by Proposition~\ref{prop:leading}. If $\ell<k$, then $S^{(m_k)}_{p,q}\in\Q[x,x^{-1},(1-x)^{-1},(1-x^\ell)^{-1}]\subset\mathcal O_k$. Hence $R_{m_k,1}-T_k\in\mathcal O_k$, and Lemma~\ref{lem:residue} gives (ii).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+Suppose $B=\sum_mR_{m,1}y^m$ is $\partial_x$-D-finite. By the first part of the proof of Theorem~\ref{thm:A} each $R_{m,1}\in\Q(x)$ is regular at $0$, so Lemma~\ref{lem:finitepole} gives a finite set $S\subset\C$ containing all poles of all $R_{m,1}$. But by Theorem~\ref{thm:A}, $e^{2\pi i/k}$ is a pole of $R_{m_k,1}$ for each $k\ge2$, and these points form an infinite set, a contradiction. By Lemma~\ref{lem:square} (with $r=2$), $B(t_1^2,t_2^2)$ is not $\partial_{t_1}$-D-finite.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:C}]
+If $\Phi$ were $\partial_{x_1}$-D-finite with $(x_1,x_2,x_3)=(x,y,z)$, then by Lemma~\ref{lem:coeff} ($n_0=1$) $B=[z^1]\Phi$ would be $\partial_x$-D-finite, contradicting Corollary~\ref{cor:B}. By the permutation invariance of $\Phi$ (Proposition~\ref{prop:cluster}(1)), $\Phi$ is not $\partial_{x_i}$-D-finite for any $i$. By Lemma~\ref{lem:log} (and the permutation invariance of $H$), $p_{\mathrm{full}}=H+\Phi$ is not $\partial_{x_i}$-D-finite either. Applying Lemma~\ref{lem:square} with $r=3$, after permuting coordinate $i$ to the first position, gives the statements in the variables $t_i$. Joint D-finiteness would imply coordinate-wise D-finiteness (Section~\ref{sec:intro}), whence the last assertion.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Accompanying Lean 4 formalization}
+\label{sec:lean}
+
+The Lean~4 development (Lean and Mathlib 4.36.0) proves the ferromagnetic finite-cylinder identity \eqref{eq:cyl-ferro} for even widths $N\ge2$ in the ferromagnetic region. The proof evaluates the Ramond spectral sum by the ordered Pfaffian square identity and the elliptic determinant. It derives the vacuum normalization and converts the even occupation sets to ordered momentum tuples, including the factorial multiplicity, the coupling exponent and the integer displacement phase.
+
+On the widths $N=2k+4$, the proved identity supplies Proposition~\ref{prop:para} and the cylinder-to-plane limit. The \href{https://github.com/Amoiner/ising-overlap-poles/blob/v0.2.0/lean/IsingDfinite/CubicIsingComplete.lean}{end-to-end Lean theorems} verify Theorem~\ref{thm:A} over $\C(x)$ and Corollaries~\ref{cor:B}--\ref{cor:C} for the three-dimensional pressure. The audit checks the theorem signatures and finds only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Tables~\ref{tab:lean} and~\ref{tab:scope} give the coverage and precise scope.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{2.2cm}p{9.2cm}@{}}
+\toprule
+Part & Formalized content\\
+\midrule
+Algebra & Lemmas~\ref{lem:coeff}--\ref{lem:residue}: coefficient extraction, finite-pole lemma, variable squaring, logarithmic prefactor, Vandermonde constant term, extremal pairs, pole and residue isolation.\\
+Cluster limit & Koteck\'y--Preiss expansion for abstract polymer models (with the Penrose tree-graph inequality) specialized to $\Z^3$; open and periodic pressure limits; $S_3$ symmetry; extraction of $B$; the two-dimensional self-avoiding-walk bound.\\
+Cylinder & Perron limit of the transfer matrix; torus--cylinder comparison by an explicit heat-bath coupling; width limit (Proposition~\ref{prop:PF}); analytic continuation across the critical point (Proposition~\ref{prop:para}).\\
+Form factors & Holomorphy and uniform bounds (Lemmas~\ref{lem:rho}--\ref{lem:prefactor}, Proposition~\ref{prop:normal}); fixed-sector rationality and pole localization (Proposition~\ref{prop:sector}); leading-order evaluation (Proposition~\ref{prop:leading}).\\
+Stage 4 & Kaufman spectrum, vacuum normalization, elliptic form factors, ordered tuple cylinder identity, and end-to-end three-dimensional theorems.\\
+\bottomrule
+\end{tabular}
+\caption{Overview of the Lean~4 formalization. The default library imports all 36 modules.}
+\label{tab:lean}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{3.1cm}p{5.4cm}p{5.4cm}@{}}
+\toprule
+Item & Paper & Lean~4\\
+\midrule
+Coefficient field & $R_{m,1}\in\Q(x)$ & proves $\C(x)$; this suffices for Corollaries~\ref{cor:B}--\ref{cor:C}\\
+Interlayer factor & open stacking: $\frac{M-1}{2M}$ (Prop.~\ref{prop:interlayer}) & periodic stacking: factor $\frac12$; open--periodic pressure difference bounded by $(2M)^{-1}$ on complex couplings\\
+Cluster radius & $r_0=10^{-2}$ & complex cluster expansion on $|t_i|\le10^{-3}$\\
+2D limit & Dobrushin uniqueness (Prop.~\ref{prop:cluster}(2)) & finite-round heat-bath coupling on $2(t+u)<1$\\
+Full-pressure constant & $\log2$ & arbitrary $c_0\in\C$\\
+Cylinder formula & External Theorem~\ref{ext:IL} & ferromagnetic identity proved for even widths and used with analytic continuation\\
+\bottomrule
+\end{tabular}
+\caption{Differences between the paper and the formalized statements.}
+\label{tab:scope}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Independent numerical and finite-field checks}
+\label{sec:checks}
+
+The low-order symbolic and modular checks use the Python resummation programs in the accompanying repository. The Java programs use finite open-strip transfer matrices for the higher-order and critical-behaviour comparisons. These computations provide checks independent of the form-factor expansion and are separate from the proof.
+
+\subsection{Low orders}
+
+Exact symbolic computation in $\Q(x)$ gives $R_{1,1},\dots,R_{4,1}$. The results agree with the Hansel et al.\ expression for $R_{2,1}$, with $\Res_{x=-1}R_{2,1}=1/4$, and give the \href{https://github.com/Amoiner/ising-overlap-poles/blob/v0.1.0/scripts/resummation/extended_results.json}{archived rational expression} used for the $R_{3,1}$ expansion in Remark~\ref{rem:accum}. A check of $R_{6,1}$ modulo the prime $65521$ at $365$ points found no witness for a pole at the roots of $\Phi_4$; a computation modulo a prime cannot by itself exclude a pole in characteristic zero.
+
+\subsection{The cases \texorpdfstring{$k=4$}{k=4} and \texorpdfstring{$k=5$}{k=5}}
+
+\emph{$k=4$.} The 3D simple-cubic open strip of cross-section $a\times2$ ($a=7,8,9$, with $2^{17}$ even Walsh states at $a=9$) yields $R_{m,1}$ as the difference of the strips with $a=9$ and $a=8$ (the difference $a=8$ minus $a=7$ is checked against it for $m\le7$). It reproduces the independently known values of $R_{4,1}$ at $x=2,7,13$ and of $R_{6,1}(2)$ modulo $65521$. Over each of the three primes $p\in\{998244353,\,1000000009,\,1004535809\}$ ($p\equiv1\bmod4$), one square root $i_p$ of $-1$ is fixed and Laurent coefficients at $x=i_p+\varepsilon$ are computed exactly: the coefficients of negative powers of $\varepsilon$ vanish for $R_{0,1},\dots,R_{7,1}$, and $R_{8,1}$ has vanishing $\varepsilon^{-18},\dots,\varepsilon^{-2}$ coefficients (within the truncation) and $\varepsilon^{-1}$ coefficient $-i_p/8$, so that $(1-x^4)R_{8,1}\to\frac12$ modulo $p$. (The other root $-i_p$ is not tested.) A Cauchy-quadrature estimate with $8$ points on circles of radius $0.05,0.03,0.02$ around $x=i$ gives $\Res R_{8,1}\approx-0.0016607-0.1246255\,i$, to be compared with $-i/8$; no error bound is certified.
+
+\emph{$k=5$.} The 2D open strip (widths $13$ and $12$, with $4096$ states per parity sector at width $13$, linked-cluster identity for the sum of squared correlations, longitudinal sum truncated at $r\le50$ for real data) agrees with the 3D strip at $x=0.25$ for $m=0,\dots,8$ with maximal relative difference $2.29\times10^{-13}$. In $\mathbb F_p$ with $p=1000000321$, put $\bar\zeta=862188383$. For each of the primitive fifth roots $\zeta=\bar\zeta$ and $\zeta=\bar\zeta^2=158844040$, a preselected polynomial $Q(E)=(E-\zeta)^{25}(E-\zeta^2)^{21}(E-\zeta^3)^{17}(E-\zeta^4)^{9}$ of degree $72$ (the exponents reflect the predicted lower-sector pattern) was applied to the distance sequence at ten consecutive shifts $r_0=1,\dots,10$; the result vanishes for $m=0,\dots,11$ and, divided by $Q(1)$, equals $256\zeta^{12}/(1-\zeta)^{24}$ for $m=12$ (values $757568181$ and $602944261$). This is a finite-sample agreement and not a proof that $Q$ annihilates the full sequence.
+
+\subsection{Comparison with published series and critical data}
+
+By \eqref{eq:chiov}, $\chiov(v,v):=1+2B(v,v)$ is the isotropic overlap susceptibility, $v=\tanh^2K$. Let $B_{a,b}:=[v^a]R_{b,1}(v)$. Using the 3D strip ($a=9$ minus $a=8$) modulo the three primes above with Chinese-remainder reconstruction, we computed signed CRT representatives for $B_{a,b}$ for $a\le17$, $b\le8$. The following statements were verified by the program.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $B_{a,b}=B_{b,a}$ for $0\le a,b\le8$, and agreement modulo the three primes with the Taylor coefficients of the archived rational functions $R_{0,1},\dots,R_{4,1}$ through $v^{17}$.
+\item $\chiov(v,v)=1+4v+36v^2+236v^3+1556v^4+9956v^5+62796v^6+O(v^7)$, in exact agreement with the two-layer series of Oitmaa--Enting~\cite[Eqs.~(33)--(34), p.~1106, and Appendix, p.~1112]{OitmaaEnting1975} specialized to two identical isotropic layers. Specifically, denoting by $v_1,v_2$ their two intralayer variables and setting $v_1=v_2=t$, the interlayer-quadratic reduced-pressure coefficient in their Appendix is $\sum_{\ell,m}a_{\ell m2}t^{\ell+m}=\frac12B(t^2,t^2)$ (corresponding to the open-bilayer per-site normalization $\frac14\chiov$ of Remark~\ref{rem:physics}); symmetrizing the off-diagonal entries by layer exchange and multiplying the nonconstant terms by $4$ yields the six integers above. The selected \href{https://github.com/Amoiner/ising-overlap-poles/blob/v0.1.0/scripts/theoremA-verify/oitmaa-enting-reference.json}{reference coefficients and conversion} are archived with Check C. The coefficients of $v^7,v^8,v^9$ ($391724$, $2423700$, $14899908$) are verified over $\Z$ from the exact rational functions $R_{0,1},\dots,R_{4,1}$ using $B_{a,b}=B_{b,a}$. The coefficients of $v^{10},\dots,v^{17}$ ($91125924$, $554949676$, $3367594524$, $20373850820$, $122941144044$, $740184120332$, $4447551821204$, $26677213062564$) are signed three-prime representatives; their validity over $\Z$ would follow from an a priori height bound below half the product of the primes, or from an independent exact computation, neither of which is supplied here.
+\end{enumerate}
+The remaining comparisons are numerical Pad\'e estimates without certified error bounds. Let $v_c=3-2\sqrt2\approx0.171573$ be the isotropic critical value.
+\begin{enumerate}[label=(\alph*),resume,leftmargin=*]
+\item \emph{Isotropic exponent.} Seven Dlog--Pad\'e approximants from $[6/6]$ through $[8/8]$ of $\frac{d}{du}\log\chiov(v_cu,v_cu)$ in the variable $u=v/v_c$, using the closest real pole to $u=1$ (so $v_c$ enters the scaling and the pole selection), give critical-point estimates in $[0.171565,0.171657]$ and $\gamma_P\in[1.4992,1.5099]$; for $[7/8]$ and $[8/7]$, $v_c\approx0.171582$ and $\gamma_P\approx1.5021$. The expected exponent is $\gamma_P=\frac32$ (Di~Francesco--Saleur--Zuber~\cite{DiFrancescoSaleurZuber1987}; measured as $\gamma_P/\nu=1.501(1)$ in the pure anisotropic control of Wiseman--Domany~\cite{WisemanDomany1995} with $\nu=1$).
+\item \emph{Amplitude.} Biased Pad\'e approximants $[6/6],\dots,[9/8]$ of $(v_c-v)^{3/2}\chiov(v,v)$, assuming the exact $v_c$ and $\gamma_P=\frac32$, evaluated at $v=v_c$, give values in $[0.0383641,0.0383710]$ (for $[7/8],\dots,[9/8]$ in $[0.0383700,0.0383710]$). For comparison, Delfino--Grinza~\cite[Eq.~(7.16) and Table~5]{DelfinoGrinza2004} report the decoupled-point universal ratio $R_P=\chi_P^+/(\xi_\sigma^+M_P^-)^2=0.32104\ldots$. Using $\delta=|K-K_c|$, the axial correlation length $\xi_\sigma^+\sim(4\delta)^{-1}$, Yang's spontaneous magnetization $M_P^-=M_\sigma^2\sim(8\sqrt2\,\delta)^{1/4}$~\cite{Yang1952}, and $\frac{dv}{dK}\big|_{K_c}=12-8\sqrt2$, one converts $R_P$ to
+\begin{gather*}
+\lim_{K\uparrow K_c}(K_c-K)^{3/2}\chiov(\tanh^2K,\tanh^2K)=R_P\,2^{-9/4}\simeq0.0674903,\\
+\lim_{v\uparrow v_c}(v_c-v)^{3/2}\chiov(v,v)=R_P\,2^{-9/4}(12-8\sqrt2)^{3/2}\simeq0.0383711 .
+\end{gather*}
+The Pad\'e values are consistent with this converted amplitude; the comparison is limited by the five printed digits of $R_P$ and by the spread over Pad\'e orders.
+\item \emph{Anisotropic point.} For $K_2=K_1/10$, the critical couplings $(x_c,y_c)\approx(0.643034,\,0.0120875)$ solve $\sinh2K_1\sinh2K_2=1$. At fixed $x=x_c$ we computed $R_{m,1}(x_c)$ in double precision for $m\le8$ from the 3D strip, and for $m\le12$ from the 2D strip ($W=13$ minus $W=12$, $r_{\max}=224$; the 2D and 3D values agree for $m\le8$ to relative error $2.0\times10^{-12}$, and $r_{\max}=160$ and $224$ agree for $m\le12$ to $5.1\times10^{-12}$; no certified bound on truncation or rounding is claimed). Table~\ref{tab:aniso} lists the Dlog--Pad\'e estimates in $y$ of the exponent $\gamma_P$, from a free pole $s=y/y_c$ and from the fixed critical location $s=1$ (the Pad\'e value of $(1-s)\frac{d}{ds}\log\chiov$ at $s=1$).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Order & available terms & free pole $s$ & $y_c$ estimate & $\gamma_P$, free pole & $\gamma_P$, fixed $s=1$\\
+\midrule
+$[3/3]$ & 9 & 1.000369 & 0.0120920 & 1.504179 & 1.499440\\
+$[3/4]$ & 9 & 1.000869 & 0.0120980 & 1.506209 & 1.500243\\
+$[4/3]$ & 9 & 0.997394 & 0.0120560 & \textbf{1.421393} & 1.500399\\
+$[4/4]$ & 13 & 1.000150 & 0.0120893 & 1.502170 & 1.500127\\
+$[4/5]$ & 13 & 1.000027 & 0.0120879 & 1.500532 & 1.500060\\
+$[5/4]$ & 13 & 1.000049 & 0.0120881 & 1.500866 & 1.500076\\
+$[5/5]$ & 13 & 1.000023 & 0.0120878 & 1.500457 & 1.499874\\
+$[5/6]$ & 13 & 1.000031 & 0.0120879 & 1.500573 & 1.500001\\
+$[6/5]$ & 13 & 1.000002 & 0.0120876 & 1.500054 & 1.500009\\
+\bottomrule
+\end{tabular}
+\caption{Dlog--Pad\'e estimates at $K_2=K_1/10$ with $x=x_c$ fixed. The available series come from $R_{0,1},\dots,R_{8,1}$ in the first three rows and from $R_{0,1},\dots,R_{12,1}$ in the remaining rows. The six approximants $[4/4],\dots,[6/5]$ give $\gamma_P\in[1.50005,1.50217]$ (the five highest orders in $[1.50005,1.50087]$).}
+\label{tab:aniso}
+\end{table}
+
+\noindent The value $1.4214$ for $[4/3]$ is $5.24\%$ below $\frac32$. The close agreement ($2.0\times10^{-12}$) between the independent 3D- and 2D-strip evaluations supports interpreting this deviation as a short-series Pad\'e sensitivity rather than a gross coefficient discrepancy, although floating-point comparisons without certified error bounds cannot exclude all numerical error. Indeed, the $[4/3]$ approximant of $(d/ds)\log\chiov$ has two positive real poles near the critical point, with partial fractions $1.4214/(0.9974-s)+0.0889/(1.0772-s)$; selecting the pole closest to $s=1$ retains the first of these two pole strengths. The displayed positive coefficients of $(s_{\mathrm{pole}}-s)^{-1}$ add to $1.5103$. With the critical location imposed, the same nine coefficients give $1.4994$--$1.5004$, and with 13 coefficients the higher-order approximants cluster near $\frac32$.
+
+\medskip
+These real-temperature checks test the normalization of $B$, the interpretation \eqref{eq:chiov} and the critical scaling; they do not test Theorem~\ref{thm:A} for complex roots of unity with $k\ge4$, for which we know of no published same-slice residue to compare with.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Open problems}
+\label{sec:open}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Determine the subsequent pole orders of $R_{m,1}$ at primitive $k$-th roots for $m>m_k$. For fixed $n\ge2$, determine analogous first occurrences and residues beyond the total-degree information provided by Tu~\cite{Tu2026}.
+\item Decide whether $B(\cdot,y)$ has a natural boundary at fixed nonzero $y$, and whether the isotropic pressure $\Phi(v,v,v)$ itself is D-finite. (For the exponentiated pressure, anisotropic non-D-finiteness of $e^{\Phi}$ was established by Tu~\cite{Tu2026}, and non-holonomicity of the isotropic per-site partition function by Li et al.~\cite[Theorem~4.1]{LiLiQiSun2026}.)
+\item Obtain a certified height bound for the coefficients of $\chiov(v,v)$, or an independent exact algorithm, to upgrade the entries $v^{10},\dots,v^{17}$ of Section~\ref{sec:checks}.
+\end{enumerate}
+
+\section*{Disclosure and data availability}
+
+This research manuscript has not been peer reviewed. Large-language-model agents contributed substantially to the derivations, Lean~4 proofs, verification programs and draft text. The end-to-end Lean proofs and the standard-axiom audit are complete for the scope of Section~\ref{sec:lean}. Independent transfer-matrix checks cover selected predictions. A full human line-by-line review of the proofs and formal definitions is planned. The Lean sources, Java programs, archived data and reproduction instructions accompany version~0.2.0 at \url{https://github.com/Amoiner/ising-overlap-poles/tree/v0.2.0}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

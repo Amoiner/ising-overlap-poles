@@ -2,7 +2,7 @@
 
 The references link to the original publications or preprints. Selected numerical benchmarks carry their source attribution in the verification files. The [repository license](../LICENSE) applies to original project material.
 
-The [manuscript](../manuscript.md) gives the analytic proof of Theorem A. The Lean 4 entry points take the finite-cylinder correlation identity in one of the two forms below.
+The [manuscript](../manuscript.md) gives the analytic proof of Theorem A and cites the two finite-cylinder formulas below. Lean proves the ferromagnetic identity and uses analytic continuation for the paramagnetic identity on the widths needed in the three-dimensional limit. [Lean cylinder proof](../lean/IsingDfinite/CylinderOrderedSum.lean)
 
 ## 1. Finite-cylinder correlation identity
 

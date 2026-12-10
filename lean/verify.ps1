@@ -9,13 +9,9 @@ try {
         }
     }
 
-    Write-Host '==> [1/3] Strict build of default mainline library (IsingDfinite)' -ForegroundColor Cyan
+    Write-Host '==> [1/2] Strict build of the IsingDfinite library' -ForegroundColor Cyan
     lake build --wfail --no-ansi
     if ($LASTEXITCODE -ne 0) { throw "lake build --wfail failed with exit code $LASTEXITCODE" }
-
-    Write-Host '==> [2/3] Strict build of Stage 4 partial module (IsingDfinite.KaufmanFermions)' -ForegroundColor Cyan
-    lake build --wfail --no-ansi IsingDfinite.KaufmanFermions
-    if ($LASTEXITCODE -ne 0) { throw "lake build --wfail IsingDfinite.KaufmanFermions failed with exit code $LASTEXITCODE" }
 
     $audits = @(
         'Stage1Audit.lean',
@@ -27,7 +23,7 @@ try {
         'Stage4Audit.lean'
     )
 
-    Write-Host "==> [3/3] Checking $($audits.Count) audit files with -DwarningAsError=true" -ForegroundColor Cyan
+    Write-Host "==> [2/2] Checking $($audits.Count) audit files with -DwarningAsError=true" -ForegroundColor Cyan
     foreach ($audit in $audits) {
         Write-Host "--- $audit ---" -ForegroundColor Yellow
         lake env lean -DwarningAsError=true $audit
